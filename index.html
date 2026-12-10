@@ -1261,6 +1261,7 @@ lineups:'/api/football/lineups',
 insights:'/api/football/insights',
 matchData:'/api/football/match-data',
 predictions:'/api/football/predictions',
+odds:'/api/football/odds',
 news:'/api/football/news',
 transfers:'/api/football/transfers'
 };
@@ -2039,21 +2040,25 @@ async function getDetail(m,kind){
 
 const key=m.id+':'+kind;
 
-if(cache.has(key))return cache.get(key);
+if(cache.has(key)){
+return cache.get(key);
+}
 
-const url=kind==='insights'
-?API.insights
-:API[kind];
+const url=API[kind];
 
-if(!url)throw Error('This match information is not configured.');
+if(!url){
+throw Error('This match information is not configured.');
+}
 
-const p=await fetchJSON(
-`${url}?matchId=${encodeURIComponent(m.id)}`
-);
+const endpoint=new URL(url,location.origin);
 
-cache.set(key,p);
+endpoint.searchParams.set('matchId',m.id);
 
-return p;
+const payload=await fetchJSON(endpoint);
+
+cache.set(key,payload);
+
+return payload;
 
 }
 
@@ -2672,47 +2677,83 @@ renderPredictions();
 
 });
 
-/* ODDS */
+/* ODDS — SPORTMONKS PRE-MATCH + IN-PLAY */
 
-function oddsMarkets(payload){
+function oddsMarketHTML(title,markets){
 
-const d=payload?.data||payload||{};
-
-const odds=d.odds||d;
-const pre=odds.preMatch||odds.pre_match||{};
-const live=odds.inPlay||odds.in_play||{};
-
-const markets=
-pre.byMarket||
-pre.markets||
-live.byMarket||
-live.markets||
-odds.byMarket||
-odds.markets||
-{};
-
-if(Array.isArray(markets)){
-
-return markets.map((market,i)=>({
-name:market.name||market.market_name||`Market ${i+1}`,
-items:market.selections||market.outcomes||market.values||[]
-}));
-
+if(!markets||!Object.keys(markets).length){
+return '';
 }
 
-return Object.entries(markets).map(([name,items])=>({
-name,
-items:Array.isArray(items)?items:[]
-}));
+return Object.entries(markets).map(([name,selections])=>{
+
+if(!Array.isArray(selections)||!selections.length){
+return '';
+}
+
+return`
+
+<div class="odds-market">
+
+<h3>${esc(name)}</h3>
+
+${selections.map(x=>`
+
+<div class="odds-row">
+
+<span>
+${esc(pick(
+x.label,
+x.name,
+x.selection,
+x.outcome,
+'Selection'
+))}
+${x.bookmaker?`<small class="muted"> · ${esc(x.bookmaker)}</small>`:''}
+</span>
+
+<strong class="odds-value">
+${esc(pick(x.value,x.dp3,x.odds,x.price,'—'))}
+</strong>
+
+</div>
+
+`).join('')}
+
+</div>
+
+`;
+
+}).join('');
 
 }
 
 function renderOdds(payload){
 
-const markets=oddsMarkets(payload);
+const data=payload?.data||payload||{};
 
-if(!markets.length){
-return empty('No odds are currently available for this match.');
+const preMatch=data.preMatch||data.pre_match||{};
+const inPlay=data.inPlay||data.in_play||{};
+
+const preMarkets=
+preMatch.byMarket||
+preMatch.markets||
+{};
+
+const liveMarkets=
+inPlay.byMarket||
+inPlay.markets||
+{};
+
+const hasPre=Object.keys(preMarkets).length>0;
+const hasLive=Object.keys(liveMarkets).length>0;
+
+if(!hasPre&&!hasLive){
+
+return empty(
+'No bookmaker odds are currently available for this match. Odds may become available closer to kickoff.'
+);
+
 }
 
 return`
@@ -2720,36 +2761,32 @@ return`
 <h3>Match Odds</h3>
 
 <p class="muted">
-Available bookmaker odds and market selections.
+Bookmaker prices supplied by SportMonks.
 </p>
 
-${markets.map(m=>`
+${hasPre?`
 
-<div class="odds-market">
+<h3 style="color:var(--yellow);margin-top:20px">
+PRE-MATCH ODDS
+</h3>
 
-<h3>${esc(m.name)}</h3>
+${oddsMarketHTML('PRE-MATCH MARKETS',preMarkets)}
 
-${
-m.items.length
-?m.items.map(x=>`
+`:''}
 
-<div class="odds-row">
+${hasLive?`
 
-<span>${esc(pick(x.name,x.label,x.selection,x.outcome,'Selection'))}</span>
+<h3 style="color:var(--yellow);margin-top:20px">
+IN-PLAY ODDS
+</h3>
 
-<strong class="odds-value">
-${esc(pick(x.value,x.odds,x.price,x.decimal,'—'))}
-</strong>
+${oddsMarketHTML('LIVE MARKETS',liveMarkets)}
 
-</div>
+`:''}
 
-`).join('')
-:empty('No selections available for this market.')
-}
-
-</div>
-
-`).join('')}
+<p class="muted" style="margin-top:15px">
+Odds are supplied by bookmakers and may change during a match.
+</p>
 
 `;
 
