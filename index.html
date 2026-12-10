@@ -104,7 +104,6 @@ async function loadTransfers(){const el=$('#transferList');el.innerHTML='<div cl
 function renderLineupFixtures(){const el=$('#lineupList');if(!S.matches.length){el.innerHTML=empty('No fixtures loaded for this date.');return}const groups=new Map();S.matches.forEach(m=>{if(!groups.has(m.competition))groups.set(m.competition,[]);groups.get(m.competition).push(m)});el.innerHTML=[...groups].map(([name,a])=>`<section class="competition-group">${competitionHeader(a[0],'Available lineups')}<div class="competition-matches">${a.map(m=>`<article class="lineup-fixture">${matchHTML(m)}<div class="lineup-action"><span>${esc(matchClock(m))}</span><button data-open-lineup="${esc(m.id)}">View Lineups →</button></div></article>`).join('')}</div></section>`).join('');el.querySelectorAll('[data-open-lineup]').forEach(b=>b.onclick=()=>{const m=S.matches.find(x=>x.id===b.dataset.openLineup);if(m)openCentre(m,'lineups')});bindMatchCards(el)}
 /* ==========================================
    OUTCOMECHAD SPORTS — PREDICTIONS DISPLAY
-   Compatible with SportMonks Poisson Model v1.0
 ========================================== */
 
 function probability(value){
@@ -134,65 +133,32 @@ function predictionConfidence(p){
   return `${esc(level)} · ${score}/100`;
 }
 
-function bestOutcome(p){
-  const o=p.probabilities?.outcome||{};
+function predictionKickoffTimestamp(p){
+  const value=p.timestamp??p.date??p.starting_at;
 
-  const choices=[
-    {name:'Home win',value:Number(o.home)||0},
-    {name:'Draw',value:Number(o.draw)||0},
-    {name:'Away win',value:Number(o.away)||0}
-  ];
+  if(typeof value==='number'){
+    return value<1e12?value*1000:value;
+  }
 
-  return choices.sort((a,b)=>b.value-a.value)[0];
-}
-
-function bestGoalMarket(p){
-  const g=p.probabilities?.goals||{};
-
-  const choices=[
-    {name:'Over 1.5',value:Number(g.over15)||0},
-    {name:'Under 1.5',value:Number(g.under15)||0},
-    {name:'Over 2.5',value:Number(g.over25)||0},
-    {name:'Under 2.5',value:Number(g.under25)||0},
-    {name:'Over 3.5',value:Number(g.over35)||0},
-    {name:'Under 3.5',value:Number(g.under35)||0}
-  ];
-
-  return choices.sort((a,b)=>b.value-a.value)[0];
-}
-
-function bestBTTS(p){
-  const b=p.probabilities?.bothTeamsToScore||{};
-
-  return [
-    {name:'Yes',value:Number(b.yes)||0},
-    {name:'No',value:Number(b.no)||0}
-  ].sort((a,b)=>b.value-a.value)[0];
+  const parsed=parseDate(value);
+  return parsed?parsed.getTime():0;
 }
 
 function predictionCardMatchesFilter(p){
 
   const filter=S.predictionFilter;
+  const markets=p.probabilities||{};
 
   if(filter==='all')return true;
-
   if(p.available!==true)return false;
 
-  if(filter==='1x2')
-    return Boolean(p.probabilities?.outcome);
+  if(filter==='1x2')return Boolean(markets.outcome);
+  if(filter==='goals')return Boolean(markets.goals);
+  if(filter==='btts')return Boolean(markets.bothTeamsToScore);
+  if(filter==='correct')return Boolean(markets.correctScores?.length);
 
-  if(filter==='goals')
-    return Boolean(p.probabilities?.goals);
-
-  if(filter==='btts')
-    return Boolean(p.probabilities?.bothTeamsToScore);
-
-  if(filter==='correct')
-    return Boolean(p.probabilities?.correctScores?.length);
-
-  return false;
+  return true;
 }
-
 
 function renderPredictionCard(p){
 
@@ -206,14 +172,12 @@ function renderPredictionCard(p){
   const date=p.date||p.timestamp;
 
   const available=p.available===true;
-
   const confidence=p.confidence||{};
-
-  const confidenceLevel=String(confidence.level||'').toLowerCase();
+  const level=String(confidence.level||'').toLowerCase();
 
   const confidenceClassName=
-    confidenceLevel==='high'?''
-    :confidenceLevel==='medium'?'medium'
+    level==='high'?''
+    :level==='medium'?'medium'
     :'low';
 
   const outcome=p.probabilities?.outcome||{};
@@ -230,63 +194,43 @@ function renderPredictionCard(p){
 
     const sections=[];
 
-    // MATCH RESULT
     if(filter==='all'||filter==='1x2'){
-
       sections.push(`
         <h3>Match Result Probabilities</h3>
-
-        ${[
-          ['Home win',outcome.home],
-          ['Draw',outcome.draw],
-          ['Away win',outcome.away]
-        ].map(([n,v])=>detail(n,probability(v))).join('')}
+        ${detail('Home win',probability(outcome.home))}
+        ${detail('Draw',probability(outcome.draw))}
+        ${detail('Away win',probability(outcome.away))}
       `);
-
     }
 
-    // GOAL MARKETS
     if(filter==='all'||filter==='goals'){
-
       sections.push(`
         <h3>Goal Market Probabilities</h3>
-
-        ${[
-          ['Over 1.5 goals',goals.over15],
-          ['Under 1.5 goals',goals.under15],
-          ['Over 2.5 goals',goals.over25],
-          ['Under 2.5 goals',goals.under25],
-          ['Over 3.5 goals',goals.over35],
-          ['Under 3.5 goals',goals.under35]
-        ].map(([n,v])=>detail(n,probability(v))).join('')}
+        ${detail('Over 1.5 goals',probability(goals.over15))}
+        ${detail('Under 1.5 goals',probability(goals.under15))}
+        ${detail('Over 2.5 goals',probability(goals.over25))}
+        ${detail('Under 2.5 goals',probability(goals.under25))}
+        ${detail('Over 3.5 goals',probability(goals.over35))}
+        ${detail('Under 3.5 goals',probability(goals.under35))}
 
         <h3>Expected Goals</h3>
-
         ${detail(home,Number(expected.home??0).toFixed(2))}
         ${detail(away,Number(expected.away??0).toFixed(2))}
         ${detail('Total expected goals',Number(expected.total??0).toFixed(2))}
       `);
-
     }
 
-    // BOTH TEAMS TO SCORE
     if(filter==='all'||filter==='btts'){
-
       sections.push(`
         <h3>Both Teams to Score</h3>
-
         ${detail('Yes',probability(btts.yes))}
         ${detail('No',probability(btts.no))}
       `);
-
     }
 
-    // CORRECT SCORE
     if(filter==='all'||filter==='correct'){
-
       sections.push(`
         <h3>Five Likely Correct Scores</h3>
-
         ${scores.length
           ?scores.slice(0,5).map(x=>
             detail(x.score,probability(x.probability))
@@ -294,7 +238,6 @@ function renderPredictionCard(p){
           :empty('Correct-score estimates unavailable.')
         }
       `);
-
     }
 
     markets=`
@@ -322,7 +265,6 @@ function renderPredictionCard(p){
   const sample=p.sample||{};
 
   return `
-
     <article class="prediction-card">
 
       <div class="prediction-top">
@@ -333,27 +275,21 @@ function renderPredictionCard(p){
       <div class="prediction-teams">
 
         <div class="prediction-side">
-
           ${homeLogo
-            ?`<img src="${esc(homeLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+            ?`<img src="${esc(homeLogo)}" alt="" loading="lazy">`
             :'⚽'
           }
-
           <strong>${esc(home)}</strong>
-
         </div>
 
         <div class="prediction-vs">VS</div>
 
         <div class="prediction-side">
-
           ${awayLogo
-            ?`<img src="${esc(awayLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+            ?`<img src="${esc(awayLogo)}" alt="" loading="lazy">`
             :'⚽'
           }
-
           <strong>${esc(away)}</strong>
-
         </div>
 
       </div>
@@ -401,199 +337,72 @@ function renderPredictionCard(p){
       </div>
 
     </article>
-
   `;
-}
-
-  const analysis=Array.isArray(p.analysis)
-    ?p.analysis.join(' ')
-    :String(p.analysis||'No statistical analysis available.');
-
-  return `
-
-    <article class="prediction-card">
-
-      <div class="prediction-top">
-        <span class="prediction-league">${esc(league)}</span>
-        <span>${esc(predictionDate(date))}</span>
-      </div>
-
-      <div class="prediction-teams">
-
-        <div class="prediction-side">
-
-          ${homeLogo
-            ?`<img src="${esc(homeLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
-            :'⚽'
-          }
-
-          <strong>${esc(home)}</strong>
-
-        </div>
-
-        <div class="prediction-vs">VS</div>
-
-        <div class="prediction-side">
-
-          ${awayLogo
-            ?`<img src="${esc(awayLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
-            :'⚽'
-          }
-
-          <strong>${esc(away)}</strong>
-
-        </div>
-
-      </div>
-
-      <div class="prediction-picks">
-
-        <div class="pick-card">
-          <span>Model</span>
-          <strong>Poisson v1.0</strong>
-        </div>
-
-        <div class="pick-card">
-          <span>Status</span>
-          <strong>${available?'Available':'Unavailable'}</strong>
-        </div>
-
-        <div class="pick-card">
-          <span>Data coverage</span>
-          <strong class="confidence ${confidenceClassName}">
-            ${predictionConfidence(p)}
-          </strong>
-        </div>
-
-      </div>
-
-      ${markets}
-
-      <div class="prediction-reason">
-        <strong>Match Analysis</strong>
-        <br>
-        ${esc(analysis)}
-      </div>
-
-      <div class="prediction-reason">
-        <strong>Historical Data Used</strong>
-        <br>
-        ${Number(sample.homeMatches)||0} completed matches for ${esc(home)}.
-        <br>
-        ${Number(sample.awayMatches)||0} completed matches for ${esc(away)}.
-      </div>
-
-      <div class="prediction-disclaimer">
-        Data coverage measures the historical information available to the model.
-        It is not the probability of a prediction being correct.
-      </div>
-
-    </article>
-
-  `;
-}
-
-function predictionKickoffTimestamp(p){
-
-  const value=p.timestamp??p.date??p.starting_at;
-
-  if(typeof value==='number'){
-    return value<1e12?value*1000:value;
-  }
-
-  const parsed=parseDate(value);
-
-  return parsed?parsed.getTime():0;
-}
-
-function predictionCardMatchesFilter(p){
-
-const filter=S.predictionFilter;
-const markets=p.probabilities || {};
-
-if(filter===‘all’) return true;
-
-if(p.available!==true) return false;
-
-if(filter===‘1x2’){
-return Boolean(markets.outcome);
-}
-
-if(filter===‘goals’){
-return Boolean(markets.goals);
-}
-
-if(filter===‘btts’){
-return Boolean(markets.bothTeamsToScore);
-}
-
-if(filter===‘correct’){
-return Boolean(markets.correctScores?.length);
-}
-
-return true;
 }
 
 function renderPredictions(){
 
-const all=S.predictions.filter(p=>
-predictionKickoffTimestamp(p)>Date.now()
-);
+  const all=S.predictions.filter(p=>
+    predictionKickoffTimestamp(p)>Date.now()
+  );
 
-const filtered=all.filter(predictionCardMatchesFilter);
+  const filtered=all.filter(predictionCardMatchesFilter);
 
-const available=all.filter(p=>p.available===true).length;
+  const available=all.filter(p=>p.available===true).length;
 
-$(’#predictionCount’).textContent=
-${filtered.length} shown / ${available} available / ${all.length} upcoming matches;
+  $('#predictionCount').textContent=
+    `${filtered.length} shown / ${available} available / ${all.length} upcoming matches`;
 
-if(!all.length){
+  if(!all.length){
+    $('#predictionList').innerHTML=`
+      <div class="prediction-empty">
+        <strong>No upcoming predictions available.</strong>
+        <br>
+        Predictions will appear when upcoming fixtures are returned by the API.
+      </div>
+    `;
+    return;
+  }
 
-$('#predictionList').innerHTML=`
-  <div class="prediction-empty">
-    <strong>No upcoming predictions available.</strong>
-    <br>
-    Predictions will appear when upcoming fixtures are returned by the API.
-  </div>
-`;
-return;
-
-}
-
-$(’#predictionList’).innerHTML=filtered.length
-?filtered.map(renderPredictionCard).join(’’)
-:’No predictions match this filter.’;
+  $('#predictionList').innerHTML=filtered.length
+    ?filtered.map(renderPredictionCard).join('')
+    :'<div class="empty">No predictions match this filter.</div>';
 
 }
 
 async function loadPredictions(){
 
-const el=$(’#predictionList’);
+  const el=$('#predictionList');
 
-el.innerHTML=’Generating football predictions…’;
+  el.innerHTML='<div class="loading">Generating football predictions...</div>';
 
-try{
+  try{
 
-const p=await fetchJSON(`${API.predictions}?days=7`);
-S.predictions=Array.isArray(p.data)?p.data:[];
-renderPredictions();
+    const p=await fetchJSON(`${API.predictions}?days=7`);
 
-}catch(e){
+    S.predictions=Array.isArray(p.data)?p.data:[];
 
-S.predictions=[];
-el.innerHTML=`
-  <div class="prediction-empty">
-    <strong>Predictions service error.</strong>
-    <br>
-    ${esc(e.message)}
-    <br><br>
-    Please check the predictions API deployment.
-  </div>
-`;
-$('#predictionCount').textContent='0 matches';
-console.error('Predictions API:',e);
+    renderPredictions();
 
-}
+  }catch(e){
+
+    S.predictions=[];
+
+    el.innerHTML=`
+      <div class="prediction-empty">
+        <strong>Predictions service error.</strong>
+        <br>
+        ${esc(e.message)}
+        <br><br>
+        Please check the predictions API deployment.
+      </div>
+    `;
+
+    $('#predictionCount').textContent='0 matches';
+
+    console.error('Predictions API:',e);
+
+  }
 
 }
 
