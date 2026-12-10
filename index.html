@@ -171,18 +171,28 @@ function bestBTTS(p){
 }
 
 function predictionCardMatchesFilter(p){
+
   const filter=S.predictionFilter;
 
   if(filter==='all')return true;
+
   if(p.available!==true)return false;
 
-  if(filter==='1x2')return Boolean(p.probabilities?.outcome);
-  if(filter==='goals')return Boolean(p.probabilities?.goals);
-  if(filter==='btts')return Boolean(p.probabilities?.bothTeamsToScore);
-  if(filter==='correct')return Boolean(p.probabilities?.correctScores?.length);
+  if(filter==='1x2')
+    return Boolean(p.probabilities?.outcome);
+
+  if(filter==='goals')
+    return Boolean(p.probabilities?.goals);
+
+  if(filter==='btts')
+    return Boolean(p.probabilities?.bothTeamsToScore);
+
+  if(filter==='correct')
+    return Boolean(p.probabilities?.correctScores?.length);
 
   return false;
 }
+
 
 function renderPredictionCard(p){
 
@@ -193,7 +203,6 @@ function renderPredictionCard(p){
   const awayLogo=p.away?.logo||'';
 
   const league=p.competition||'Football';
-
   const date=p.date||p.timestamp;
 
   const available=p.available===true;
@@ -213,51 +222,34 @@ function renderPredictionCard(p){
   const scores=p.probabilities?.correctScores||[];
 
   const expected=p.expectedGoals||{};
-  const sample=p.sample||{};
+  const filter=S.predictionFilter;
 
   let markets='';
 
   if(available){
 
-    const best=bestOutcome(p);
-    const goal=bestGoalMarket(p);
-    const both=bestBTTS(p);
+    const sections=[];
 
-    markets=`
+    // MATCH RESULT
+    if(filter==='all'||filter==='1x2'){
 
-      <div class="prediction-picks">
-
-        <div class="pick-card">
-          <span>Most likely result</span>
-          <strong>${esc(best.name)}</strong>
-          <strong>${probability(best.value)}</strong>
-        </div>
-
-        <div class="pick-card">
-          <span>Highest goal probability</span>
-          <strong>${esc(goal.name)}</strong>
-          <strong>${probability(goal.value)}</strong>
-        </div>
-
-        <div class="pick-card">
-          <span>Both teams to score</span>
-          <strong>${esc(both.name)}</strong>
-          <strong>${probability(both.value)}</strong>
-        </div>
-
-      </div>
-
-      <div class="panel" style="margin-top:12px">
-
-        <h3 style="font-size:14px">Match Result Probabilities</h3>
+      sections.push(`
+        <h3>Match Result Probabilities</h3>
 
         ${[
           ['Home win',outcome.home],
           ['Draw',outcome.draw],
           ['Away win',outcome.away]
-        ].map(([name,value])=>detail(name,probability(value))).join('')}
+        ].map(([n,v])=>detail(n,probability(v))).join('')}
+      `);
 
-        <h3 style="font-size:14px;margin-top:18px">Goal Markets</h3>
+    }
+
+    // GOAL MARKETS
+    if(filter==='all'||filter==='goals'){
+
+      sections.push(`
+        <h3>Goal Market Probabilities</h3>
 
         ${[
           ['Over 1.5 goals',goals.over15],
@@ -266,31 +258,49 @@ function renderPredictionCard(p){
           ['Under 2.5 goals',goals.under25],
           ['Over 3.5 goals',goals.over35],
           ['Under 3.5 goals',goals.under35]
-        ].map(([name,value])=>detail(name,probability(value))).join('')}
+        ].map(([n,v])=>detail(n,probability(v))).join('')}
 
-        <h3 style="font-size:14px;margin-top:18px">Both Teams to Score</h3>
-
-        ${detail('Yes',probability(btts.yes))}
-        ${detail('No',probability(btts.no))}
-
-        <h3 style="font-size:14px;margin-top:18px">Five Likely Correct Scores</h3>
-
-        ${scores.length
-          ?scores.map(x=>detail(
-            x.score,
-            probability(x.probability)
-          )).join('')
-          :empty('Correct-score estimates unavailable.')
-        }
-
-        <h3 style="font-size:14px;margin-top:18px">Expected Goals</h3>
+        <h3>Expected Goals</h3>
 
         ${detail(home,Number(expected.home??0).toFixed(2))}
         ${detail(away,Number(expected.away??0).toFixed(2))}
         ${detail('Total expected goals',Number(expected.total??0).toFixed(2))}
+      `);
 
+    }
+
+    // BOTH TEAMS TO SCORE
+    if(filter==='all'||filter==='btts'){
+
+      sections.push(`
+        <h3>Both Teams to Score</h3>
+
+        ${detail('Yes',probability(btts.yes))}
+        ${detail('No',probability(btts.no))}
+      `);
+
+    }
+
+    // CORRECT SCORE
+    if(filter==='all'||filter==='correct'){
+
+      sections.push(`
+        <h3>Five Likely Correct Scores</h3>
+
+        ${scores.length
+          ?scores.slice(0,5).map(x=>
+            detail(x.score,probability(x.probability))
+          ).join('')
+          :empty('Correct-score estimates unavailable.')
+        }
+      `);
+
+    }
+
+    markets=`
+      <div class="panel" style="margin-top:12px">
+        ${sections.join('')}
       </div>
-
     `;
 
   }else{
@@ -299,11 +309,101 @@ function renderPredictionCard(p){
       <div class="prediction-empty">
         <strong>Prediction unavailable</strong>
         <br>
-        There is insufficient historical match data to generate a prediction.
+        Insufficient historical data to generate this prediction.
       </div>
     `;
 
   }
+
+  const analysis=Array.isArray(p.analysis)
+    ?p.analysis.join(' ')
+    :String(p.analysis||'No statistical analysis available.');
+
+  const sample=p.sample||{};
+
+  return `
+
+    <article class="prediction-card">
+
+      <div class="prediction-top">
+        <span class="prediction-league">${esc(league)}</span>
+        <span>${esc(predictionDate(date))}</span>
+      </div>
+
+      <div class="prediction-teams">
+
+        <div class="prediction-side">
+
+          ${homeLogo
+            ?`<img src="${esc(homeLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+            :'⚽'
+          }
+
+          <strong>${esc(home)}</strong>
+
+        </div>
+
+        <div class="prediction-vs">VS</div>
+
+        <div class="prediction-side">
+
+          ${awayLogo
+            ?`<img src="${esc(awayLogo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+            :'⚽'
+          }
+
+          <strong>${esc(away)}</strong>
+
+        </div>
+
+      </div>
+
+      <div class="prediction-picks">
+
+        <div class="pick-card">
+          <span>Model</span>
+          <strong>Poisson v1.0</strong>
+        </div>
+
+        <div class="pick-card">
+          <span>Prediction Status</span>
+          <strong>${available?'Available':'Unavailable'}</strong>
+        </div>
+
+        <div class="pick-card">
+          <span>Data Coverage</span>
+          <strong class="confidence ${confidenceClassName}">
+            ${predictionConfidence(p)}
+          </strong>
+        </div>
+
+      </div>
+
+      ${markets}
+
+      <div class="prediction-reason">
+        <strong>Match Analysis</strong>
+        <br>
+        ${esc(analysis)}
+      </div>
+
+      <div class="prediction-reason">
+        <strong>Historical Data Used</strong>
+        <br>
+        ${Number(sample.homeMatches)||0} completed matches for ${esc(home)}.
+        <br>
+        ${Number(sample.awayMatches)||0} completed matches for ${esc(away)}.
+      </div>
+
+      <div class="prediction-disclaimer">
+        Probabilities are statistical estimates, not guarantees.
+        Historical data coverage does not measure prediction accuracy.
+      </div>
+
+    </article>
+
+  `;
+}
 
   const analysis=Array.isArray(p.analysis)
     ?p.analysis.join(' ')
