@@ -351,8 +351,21 @@ function renderPredictionCard(p){
   `;
 }
 
+function predictionKickoffTimestamp(p){
+  const value=p.timestamp??p.date??p.starting_at;
+
+  if(typeof value==='number'){
+    return value<1e12?value*1000:value;
+  }
+
+  const parsed=parseDate(value);
+  return parsed?parsed.getTime():0;
+}
+
 function renderPredictions(){
-  const all=S.predictions;
+  const all=S.predictions.filter(p=>
+    predictionKickoffTimestamp(p)>Date.now()
+  );
 
   const filtered=all.filter(predictionCardMatchesFilter);
 
@@ -364,9 +377,9 @@ function renderPredictions(){
   if(!all.length){
     $('#predictionList').innerHTML=`
       <div class="prediction-empty">
-        <strong>No predictions are available.</strong>
+        <strong>No upcoming predictions are available.</strong>
         <br>
-        The prediction service has not returned any upcoming fixtures.
+        New predictions will appear when upcoming fixtures are available.
       </div>
     `;
     return;
