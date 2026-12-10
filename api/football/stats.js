@@ -1,5 +1,5 @@
 // OutcomeChad Sports
-// SportMonks Football API v3 — Enhanced Match Statistics
+// SportMonks Football API v3 — Match Statistics
 // Route: /api/football/stats?matchId=123
 //
 // Required Vercel Environment Variable:
@@ -11,122 +11,164 @@ const CACHE_SECONDS = 30;
 const STALE_SECONDS = 60;
 const TIMEOUT_MS = 15000;
 
-function normalizeStatistics(statistics, participants = []) {
+function getLocation(participantId, participants) {
 
-  if (!Array.isArray(statistics)) {
-    return [];
-  }
+  if (participantId == null) return "";
 
-  const home = participants.find(
-    p => p.meta?.location === "home"
+  const participant = participants.find(
+    p => String(p.id) === String(participantId)
   );
 
-  const away = participants.find(
-    p => p.meta?.location === "away"
-  );
-
-  return statistics.map(item => {
-
-    const value =
-      item.data?.value ??
-      item.value ??
-      null;
-
-    const participantId =
-      item.participant_id ?? null;
-
-    let location = String(
-      item.location || ""
-    ).toLowerCase();
-
-    if (!location && participantId != null) {
-
-      if (String(participantId) === String(home?.id)) {
-        location = "home";
-      }
-
-      if (String(participantId) === String(away?.id)) {
-        location = "away";
-      }
-
-    }
-
-    const type = item.type || {};
-
-    const typeName =
-      type.name ||
-      item.name ||
-      `Statistic ${item.type_id ?? ""}`;
-
-    return {
-
-      id: item.id ?? null,
-
-      fixture_id: item.fixture_id ?? null,
-
-      type_id:
-        item.type_id ??
-        type.id ??
-        null,
-
-      participant_id: participantId,
-
-      location,
-
-      side: location,
-
-      type: {
-
-        id:
-          type.id ??
-          item.type_id ??
-          null,
-
-        name: typeName,
-
-        code: type.code ?? null,
-
-        developer_name:
-          type.developer_name ?? null
-
-      },
-
-      name: typeName,
-
-      data: {
-        value
-      },
-
-      value,
-
-      raw: item
-
-    };
-
-  });
+  return String(
+    participant?.meta?.location || ""
+  ).toLowerCase();
 
 }
 
-function getParticipants(participants) {
+function getStatisticValue(item) {
 
-  if (!Array.isArray(participants)) {
-    return {
-      home: null,
-      away: null
-    };
+  return (
+    item.data?.value ??
+    item.value ??
+    null
+  );
+
+}
+
+function normalizeStatistics(statistics, participants) {
+
+  if (!Array.isArray(statistics)) return [];
+
+  const grouped = new Map();
+
+  for (const item of statistics) {
+
+    const type = item.type || {};
+
+    const typeId =
+      type.id ??
+      item.type_id ??
+      null;
+
+    const name =
+      type.name ||
+      item.name ||
+      `Statistic ${typeId ?? ""}`;
+
+    const key = String(
+      typeId ?? name
+    );
+
+    if (!grouped.has(key)) {
+
+      grouped.set(key, {
+
+        id: typeId,
+
+        type_id: typeId,
+
+        type: {
+          id: typeId,
+          name,
+          code: type.code ?? null,
+          developer_name: type.developer_name ?? null
+        },
+
+        name,
+
+        home: null,
+        away: null,
+
+        home_value: null,
+        away_value: null
+
+      });
+
+    }
+
+    const row = grouped.get(key);
+
+    const value = getStatisticValue(item);
+
+    const location =
+      String(item.location || "").toLowerCase() ||
+      getLocation(item.participant_id, participants);
+
+    if (location === "home") {
+
+      row.home = value;
+      row.home_value = value;
+
+    }
+
+    if (location === "away") {
+
+      row.away = value;
+      row.away_value = value;
+
+    }
+
   }
 
-  return {
+  return Array.from(grouped.values());
 
-    home: participants.find(
-      p => p.meta?.location === "home"
-    ) || null,
+}
 
-    away: participants.find(
-      p => p.meta?.location === "away"
-    ) || null
+function getScore(fixture, participants) {
 
+  const result = {
+    home: null,
+    away: null
   };
+
+  const scores = Array.isArray(fixture.scores)
+    ? fixture.scores
+    : [];
+
+  const currentScores = scores.filter(item => {
+
+    const description =
+      String(
+        item.description ||
+        item.type?.description ||
+        ""
+      ).toUpperCase();
+
+    return description === "CURRENT";
+
+  });
+
+  const selectedScores = currentScores.length
+    ? currentScores
+    : scores;
+
+  for (const item of selectedScores) {
+
+    const participantId =
+      item.participant_id;
+
+    const location = getLocation(
+      participantId,
+      participants
+    );
+
+    const goals =
+      item.score?.goals ??
+      item.score?.score ??
+      item.goals ??
+      null;
+
+    if (location === "home") {
+      result.home = goals;
+    }
+
+    if (location === "away") {
+      result.away = goals;
+    }
+
+  }
+
+  return result;
 
 }
 
@@ -142,11 +184,8 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET");
 
     return res.status(405).json({
-
       success: false,
-
       message: "Method not allowed."
-
     });
 
   }
@@ -157,14 +196,9 @@ export default async function handler(req, res) {
   if (!apiToken) {
 
     return res.status(500).json({
-
       success: false,
-
       provider: "SportMonks",
-
-      message:
-        "SPORTMONKS_API_TOKEN is missing in Vercel."
-
+      message: "SPORTMONKS_API_TOKEN is missing in Vercel."
     });
 
   }
@@ -176,12 +210,8 @@ export default async function handler(req, res) {
   if (!/^\d+$/.test(matchId)) {
 
     return res.status(400).json({
-
       success: false,
-
-      message:
-        "A valid SportMonks matchId is required."
-
+      message: "A valid SportMonks matchId is required."
     });
 
   }
@@ -202,18 +232,16 @@ export default async function handler(req, res) {
 
     url.searchParams.set(
       "include",
-      "participants;statistics.type"
+      "participants;statistics.type;scores"
     );
 
     const response = await fetch(
       url.toString(),
       {
         method: "GET",
-
         headers: {
           Accept: "application/json"
         },
-
         signal: controller.signal
       }
     );
@@ -240,40 +268,90 @@ export default async function handler(req, res) {
     ) {
 
       return res.status(404).json({
-
         success: false,
-
         provider: "SportMonks",
-
         matchId,
-
         message: "Match was not found."
-
       });
 
     }
 
-    const rawStatistics = Array.isArray(
-      fixture.statistics
-    )
-      ? fixture.statistics
-      : [];
+    const rawParticipants =
+      Array.isArray(fixture.participants)
+        ? fixture.participants
+        : [];
 
-    const participants = getParticipants(
-      fixture.participants
-    );
+    const participants = {
+
+      home: rawParticipants.find(
+        p => p.meta?.location === "home"
+      ) || null,
+
+      away: rawParticipants.find(
+        p => p.meta?.location === "away"
+      ) || null
+
+    };
+
+    const rawStatistics =
+      Array.isArray(fixture.statistics)
+        ? fixture.statistics
+        : [];
 
     const statistics = normalizeStatistics(
       rawStatistics,
-      fixture.participants
+      rawParticipants
     );
 
-    const homeStatistics = statistics.filter(
-      item => item.location === "home"
+    const score = getScore(
+      fixture,
+      rawParticipants
     );
 
-    const awayStatistics = statistics.filter(
-      item => item.location === "away"
+    // Add goals as a statistic when scores are available.
+    if (
+      score.home !== null ||
+      score.away !== null
+    ) {
+
+      const goalsRow = {
+
+        id: "goals",
+
+        type_id: "goals",
+
+        type: {
+          id: "goals",
+          name: "Goals",
+          code: "goals"
+        },
+
+        name: "Goals",
+
+        home: score.home,
+        away: score.away,
+
+        home_value: score.home,
+        away_value: score.away
+
+      };
+
+      statistics.unshift(goalsRow);
+
+    }
+
+    const homeStatistics = statistics.map(
+      item => ({
+        ...item,
+        value: item.home
+      })
+    );
+
+    const awayStatistics = statistics.map(
+      item => ({
+        ...item,
+        value: item.away
+      })
     );
 
     return res.status(200).json({
@@ -298,13 +376,13 @@ export default async function handler(req, res) {
 
           name: fixture.name || "",
 
-          startingAt:
-            fixture.starting_at || "",
+          startingAt: fixture.starting_at || "",
 
-          state:
-            fixture.state || null
+          state: fixture.state || null
 
         },
+
+        score,
 
         participants,
 
@@ -316,13 +394,12 @@ export default async function handler(req, res) {
 
       },
 
-      // Compatibility with the existing frontend.
+      // Original frontend compatibility.
       statistics,
 
-      message:
-        statistics.length > 0
-          ? "Match statistics retrieved successfully."
-          : "No match statistics are currently available."
+      message: statistics.length
+        ? "Match statistics retrieved successfully."
+        : "No match statistics are currently available."
 
     });
 
