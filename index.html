@@ -506,71 +506,96 @@ function predictionKickoffTimestamp(p){
   return parsed?parsed.getTime():0;
 }
 
+function predictionCardMatchesFilter(p){
+
+const filter=S.predictionFilter;
+const markets=p.probabilities || {};
+
+if(filter===‘all’) return true;
+
+if(p.available!==true) return false;
+
+if(filter===‘1x2’){
+return Boolean(markets.outcome);
+}
+
+if(filter===‘goals’){
+return Boolean(markets.goals);
+}
+
+if(filter===‘btts’){
+return Boolean(markets.bothTeamsToScore);
+}
+
+if(filter===‘correct’){
+return Boolean(markets.correctScores?.length);
+}
+
+return true;
+}
+
 function renderPredictions(){
 
-  const all=S.predictions.filter(p=>
-    predictionKickoffTimestamp(p)>Date.now()
-  );
+const all=S.predictions.filter(p=>
+predictionKickoffTimestamp(p)>Date.now()
+);
 
-  const filtered=all.filter(predictionCardMatchesFilter);
+const filtered=all.filter(predictionCardMatchesFilter);
 
-  const available=all.filter(p=>p.available===true).length;
+const available=all.filter(p=>p.available===true).length;
 
-  $('#predictionCount').textContent=
-    `${available} available / ${all.length} upcoming matches`;
+$(’#predictionCount’).textContent=
+${filtered.length} shown / ${available} available / ${all.length} upcoming matches;
 
-  if(!all.length){
+if(!all.length){
 
-    $('#predictionList').innerHTML=`
-      <div class="prediction-empty">
-        <strong>No upcoming predictions available.</strong>
-        <br>
-        Predictions will appear when upcoming fixtures are returned by the API.
-      </div>
-    `;
+$('#predictionList').innerHTML=`
+  <div class="prediction-empty">
+    <strong>No upcoming predictions available.</strong>
+    <br>
+    Predictions will appear when upcoming fixtures are returned by the API.
+  </div>
+`;
+return;
 
-    return;
-  }
+}
 
-  $('#predictionList').innerHTML=filtered.length
-    ?filtered.map(renderPredictionCard).join('')
-    :'<div class="empty">No predictions match this filter.</div>';
+$(’#predictionList’).innerHTML=filtered.length
+?filtered.map(renderPredictionCard).join(’’)
+:’No predictions match this filter.’;
 
 }
 
 async function loadPredictions(){
 
-  const el=$('#predictionList');
+const el=$(’#predictionList’);
 
-  el.innerHTML='<div class="loading">Generating football predictions...</div>';
+el.innerHTML=’Generating football predictions…’;
 
-  try{
+try{
 
-    const p=await fetchJSON(`${API.predictions}?days=7`);
+const p=await fetchJSON(`${API.predictions}?days=7`);
+S.predictions=Array.isArray(p.data)?p.data:[];
+renderPredictions();
 
-    S.predictions=Array.isArray(p.data)?p.data:[];
+}catch(e){
 
-    renderPredictions();
+S.predictions=[];
+el.innerHTML=`
+  <div class="prediction-empty">
+    <strong>Predictions service error.</strong>
+    <br>
+    ${esc(e.message)}
+    <br><br>
+    Please check the predictions API deployment.
+  </div>
+`;
+$('#predictionCount').textContent='0 matches';
+console.error('Predictions API:',e);
 
-  }catch(e){
+}
 
-    S.predictions=[];
-
-    el.innerHTML=`
-      <div class="prediction-empty">
-        <strong>Predictions service error.</strong>
-        <br>
-        ${esc(e.message)}
-        <br><br>
-        Please check the predictions API deployment.
-      </div>
-    `;
-
-    $('#predictionCount').textContent='0 matches';
-
-    console.error('Predictions API:',e);
-
-  }
+}
 
 }
 function setPage(page){S.page=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));['home','live','predictions','news','lineups','transfers'].forEach(x=>$('#'+x+'Page').hidden=x!==page);if(page==='news'&&!S.news.length)loadNews(true);if(page==='lineups')renderLineupFixtures();if(page==='transfers')loadTransfers();if(page==='live')renderLive();if(page==='predictions'&&!S.predictions.length)loadPredictions()}
