@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755206219184892"
-     crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101116">
 
 <title>OutcomeChad Sports | Live Football Scores, News & Statistics</title>
 
-<meta name="description" content="OutcomeChad Sports is a football information platform featuring live football scores, fixtures, match statistics, football news, transfer rumours, expected lineups and match insights.">
+<meta name="description" content="OutcomeChad Sports provides live football scores, fixtures, match statistics, football news, transfer updates, expected lineups and match insights.">
 
 <meta name="keywords" content="OutcomeChad Sports, live football scores, football news, football fixtures, match statistics, transfer rumours, expected lineups">
 
@@ -17,26 +15,29 @@
 
 <link rel="canonical" href="https://outcomechadsports.com/">
 <link rel="icon" href="/favicon.png?v=6">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755206219184892" crossorigin="anonymous"></script>
+
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+  "@context":"https://schema.org",
+  "@graph":[
     {
-      "@type": "Organization",
-      "name": "OutcomeChad Sports Services",
-      "alternateName": "OutcomeChad Sports",
-      "url": "https://outcomechadsports.com/",
-      "logo": "https://outcomechadsports.com/favicon.png",
-      "description": "A football information platform providing live scores, fixtures, match statistics, football news, transfer updates, expected lineups and match insights."
+      "@type":"Organization",
+      "name":"OutcomeChad Sports Services",
+      "alternateName":"OutcomeChad Sports",
+      "url":"https://outcomechadsports.com/",
+      "logo":"https://outcomechadsports.com/favicon.png"
     },
     {
-      "@type": "WebSite",
-      "name": "OutcomeChad Sports",
-      "url": "https://outcomechadsports.com/"
+      "@type":"WebSite",
+      "name":"OutcomeChad Sports",
+      "url":"https://outcomechadsports.com/"
     }
   ]
 }
 </script>
+
 <style>
 :root{
 --bg:#101116;
@@ -71,6 +72,11 @@ border-radius:11px;
 padding:11px 14px;
 }
 
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
 .app{
 max-width:1080px;
 margin:auto;
@@ -92,7 +98,10 @@ height:48px;
 object-fit:contain;
 }
 
-.brandname{font-weight:900;font-size:17px}
+.brandname{
+font-weight:900;
+font-size:17px;
+}
 
 .sub{
 font-size:10px;
@@ -102,9 +111,9 @@ text-transform:uppercase;
 }
 
 .live-indicator{
-  color:var(--yellow);
-  font-size:12px;
-  font-weight:900;
+color:var(--yellow);
+font-size:12px;
+font-weight:900;
 }
 
 nav,.strip,.filters,.tabs{
@@ -123,21 +132,13 @@ font-weight:800;
 color:var(--muted);
 }
 
-button.active{
+button.active,.filter.active,.tab.active{
 color:var(--yellow);
 border-color:var(--yellow);
 background:#f5d54712;
 }
 
-.filter.active{
-  color:var(--yellow);
-  border-color:var(--yellow);
-  background:#f5d54712;
-}
-
-.hero{
-margin:24px 0;
-}
+.hero{margin:24px 0}
 
 .eyebrow{
 color:var(--yellow);
@@ -208,11 +209,9 @@ color:var(--yellow);
 font-size:12px;
 }
 
-/* MATCH COMPETITION GROUPS */
+/* COMPETITIONS */
 
-.competition-group{
-margin-bottom:27px;
-}
+.competition-group{margin-bottom:27px}
 
 .competition-heading{
 display:grid;
@@ -258,6 +257,8 @@ display:grid;
 gap:13px;
 }
 
+/* FIXTURES */
+
 .fixture-card{
 position:relative;
 display:grid;
@@ -273,14 +274,14 @@ overflow:hidden;
 }
 
 .fixture-card.live-card:before{
-  content:"";
-  position:absolute;
-  left:0;
-  top:12px;
-  bottom:12px;
-  width:6px;
-  background:var(--yellow);
-  border-radius:0 8px 8px 0;
+content:"";
+position:absolute;
+left:0;
+top:12px;
+bottom:12px;
+width:6px;
+background:var(--yellow);
+border-radius:0 8px 8px 0;
 }
 
 .fixture-time{
@@ -295,13 +296,11 @@ white-space:nowrap;
 }
 
 .fixture-time.live-time{
-  color:var(--yellow);
-  font-size:18px;
+color:var(--yellow);
+font-size:18px;
 }
 
-.fixture-time.halftime{
-color:var(--yellow);
-}
+.fixture-time.halftime{color:var(--yellow)}
 
 .fixture-teams{
 min-width:0;
@@ -339,9 +338,7 @@ font-size:21px;
 font-weight:900;
 }
 
-.fixture-scores span{
-min-height:22px;
-}
+.fixture-scores span{min-height:22px}
 
 .favourite{
 border:0;
@@ -353,10 +350,6 @@ line-height:1;
 }
 
 .favourite.saved{color:var(--yellow)}
-
-.fixture-card.finished-card .favourite{
-color:#777;
-}
 
 .match-open{
 position:absolute;
@@ -373,9 +366,6 @@ z-index:1;
 .fixture-card .favourite{
 position:relative;
 z-index:2;
-}
-
-.fixture-card .favourite{
 cursor:pointer;
 }
 
@@ -383,6 +373,19 @@ cursor:pointer;
 .fixture-card .fixture-time,
 .fixture-card .fixture-scores{
 pointer-events:none;
+}
+
+.fallback{
+width:31px;
+height:31px;
+display:grid;
+place-items:center;
+flex:0 0 31px;
+border-radius:50%;
+background:var(--card2);
+color:var(--yellow);
+font-size:10px;
+font-weight:900;
 }
 
 .no-score{color:var(--muted)}
@@ -425,9 +428,7 @@ display:block;
 background:#252630;
 }
 
-.news-featured-content{
-padding:17px 17px 20px;
-}
+.news-featured-content{padding:17px 17px 20px}
 
 .news-featured-title{
 font-family:Georgia,serif;
@@ -446,10 +447,7 @@ font-family:Georgia,serif;
 font-size:13px;
 }
 
-.news-list{
-display:grid;
-gap:15px;
-}
+.news-list{display:grid;gap:15px}
 
 .news-horizontal{
 display:grid;
@@ -522,9 +520,7 @@ margin:12px 0 18px;
 scrollbar-width:none;
 }
 
-.news-category{
-white-space:nowrap;
-}
+.news-category{white-space:nowrap}
 
 .news-category.active{
 border-color:var(--yellow);
@@ -545,422 +541,173 @@ font-weight:900;
 padding:14px 25px;
 }
 
-.load-more:disabled{
-opacity:.5;
-cursor:not-allowed;
+/* LINEUPS */
+
+.lineup-fixture{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:15px;
+padding:15px;
+margin-bottom:13px;
+}
+
+.lineup-fixture .fixture-card{
+border:0;
+padding:5px 0;
+background:transparent;
+}
+
+.lineup-action{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+border-top:1px solid var(--line);
+margin-top:13px;
+padding-top:13px;
+}
+
+.lineup-action span{
+color:var(--muted);
+font-size:12px;
+}
+
+.lineup-action button{
+color:var(--yellow);
+border-color:var(--yellow);
+font-weight:800;
 }
 
 /* TRANSFERS */
 
-const transferState = {
-  rumours: [],
-  active: 'rumours',
-  loaded: false
-};
-
-function formatFee(x){
-
-  const raw = pick(
-    x.fee,
-    x.amount,
-    x.transfer_fee,
-    x.reported_fee,
-    null
-  );
-
-  if(raw === null || raw === '') {
-    return 'Not reported';
-  }
-
-  const currency = pick(
-    x.currency?.code,
-    x.currency_code,
-    x.fee_currency,
-    x.amount_currency
-  );
-
-  const amount = Number(
-    String(raw).replace(/[^\d.-]/g,'')
-  );
-
-  if(!Number.isFinite(amount)) {
-    return String(raw);
-  }
-
-  const formatted = new Intl.NumberFormat('en-GB',{
-    maximumFractionDigits:2
-  }).format(amount);
-
-  return currency
-    ? `${currency} ${formatted}`
-    : formatted;
-}
-
-
-function renderTransferCard(x, completed){
-
-  const player = x.player || x.player_data || {};
-
-  const from = x.fromteam || x.fromTeam ||
-    x.from_team || {};
-
-  const to = x.toteam || x.toTeam ||
-    x.to_team || {};
-
-  const name = pick(
-    player.display_name,
-    player.name,
-    [player.firstname,player.lastname]
-      .filter(Boolean).join(' '),
-    x.player_name,
-    x.playerName,
-    x.name,
-    'Transfer update'
-  );
-
-  const photo = pick(
-    player.image_path,
-    player.image,
-    player.photo,
-    x.player_image,
-    x.image_path
-  );
-
-  const fromName = pick(
-    from.name,
-    from.team_name,
-    x.from_team_name,
-    'Not reported'
-  );
-
-  const toName = pick(
-    to.name,
-    to.team_name,
-    x.to_team_name,
-    'Not reported'
-  );
-
-  const probability = pick(
-    x.probability,
-    x.rumour_probability,
-    x.status,
-    'Not specified'
-  );
-
-  const date = pick(
-    x.date,
-    x.transfer_date,
-    x.created_at,
-    x.updated_at
-  );
-
-  const source = pick(
-    x.source_name,
-    x.source?.name,
-    x.publisher,
-    'Source not reported'
-  );
-
-  const sourceURL = safeURL(
-    pick(x.source_url,x.url,x.link,x.source?.url)
-  );
-
-  function club(team,name,label){
-
-    const image = pick(
-      team.image_path,
-      team.logo,
-      team.logo_path,
-      team.image,
-      team.crest
-    );
-
-    return `
-      <div class="transfer-club">
-
-        ${
-          image
-          ? `<img src="${esc(image)}"
-                 alt=""
-                 loading="lazy"
-                 onerror="this.style.display='none'">`
-          : `<span class="transfer-crest-fallback">
-               ${esc(initials(name))}
-             </span>`
-        }
-
-        <div>
-          <span class="transfer-club-label">
-            ${label}
-          </span>
-
-          <div class="transfer-club-name">
-            ${esc(name)}
-          </div>
-        </div>
-
-      </div>
-    `;
-  }
-
-  return `
-    <article class="transfer-card">
-
-      <div class="transfer-top">
-
-        <span class="transfer-status">
-  TRANSFER RUMOUR
-</span>
-
-        <span class="transfer-date">
-          ${esc(date ? newsTime(date) : 'Date not reported')}
-        </span>
-
-      </div>
-
-      <div class="transfer-player">
-
-        ${
-          photo
-          ? `<img class="transfer-player-photo"
-                  src="${esc(photo)}"
-                  alt="${esc(name)}"
-                  loading="lazy"
-                  onerror="this.style.display='none'">`
-          : `<div class="transfer-player-fallback">
-               ${esc(initials(name))}
-             </div>`
-        }
-
-        <div class="transfer-player-info">
-
-          <h3>${esc(name)}</h3>
-
-          <p class="muted">
-            ${completed
-              ? 'Transfer completed'
-              : 'Probability: '}
-            ${
-              completed
-              ? ''
-              : `<span class="transfer-probability">
-                   ${esc(probability)}
-                 </span>`
-            }
-          </p>
-
-        </div>
-
-      </div>
-
-      <div class="transfer-route">
-
-        ${club(from,fromName,'FROM')}
-
-        <div class="transfer-arrow">➜</div>
-
-        ${club(to,toName,'TO')}
-
-      </div>
-
-      <div class="transfer-bottom">
-
-        <div class="transfer-fee">
-
-          <span>Reported fee</span>
-
-          <strong>${esc(formatFee(x))}</strong>
-
-        </div>
-
-        <div class="transfer-source">
-
-          <span>Source: ${esc(source)}</span>
-
-          ${
-            sourceURL
-            ? `<a href="${esc(sourceURL)}"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                 Source reference ↗
-               </a>`
-            : ''
-          }
-
-        </div>
-
-      </div>
-
-    </article>
-  `;
-}
-
-
-function renderTransfers(){
-
-  const el = $('#transferList');
-
-  const data = transferState.rumours;
-
-  if(!data.length){
-
-    el.innerHTML = `
-      <div class="empty transfer-empty">
-        ${
-          transferState.active === 'rumours'
-          ? 'No transfer rumours are currently available.'
-          : 'No confirmed transfers are currently available.'
-        }
-      </div>
-    `;
-
-    return;
-  }
-
-  el.innerHTML = data.map(x =>
-    renderTransferCard(
-      x,
-      transferState.active === 'completed'
-    )
-  ).join('');
-}
-
-
-async function loadTransfers(){
-
-  const el = $('#transferList');
-
-  el.innerHTML =
-    '<div class="loading">Loading transfer updates...</div>';
-
-  try{
-
-    const payload = await fetchJSON(API.transfers);
-
-    transferState.rumours = Array.isArray(payload.rumours)
-  ? payload.rumours
-  : rows(payload);
-
-    transferState.loaded = true;
-
-    renderTransfers();
-
-  }catch(e){
-
-    console.error('Transfer loading error:',e);
-
-    el.innerHTML = `
-      <div class="error">
-        Could not load transfers:<br>
-        ${esc(e.message)}
-      </div>
-    `;
-
-  }
-}
-
-
-/* TRANSFER TAB CONTROLS */
-
-document.addEventListener('click',function(e){
-
-  const button = e.target.closest(
-    '#transferTabs [data-transfer-tab]'
-  );
-
-  if(!button)return;
-
-  e.preventDefault();
-
-  const selected = button.dataset.transferTab;
-
-  transferState.active = selected;
-
-  document.querySelectorAll(
-    '#transferTabs [data-transfer-tab]'
-  ).forEach(tab=>{
-
-    tab.classList.toggle(
-      'active',
-      tab.dataset.transferTab === selected
-    );
-
-  });
-
-  renderTransfers();
-
-});
-/* LINEUPS PAGE */
-
-.lineup-fixture{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:13px;
-}
-
-.lineup-fixture .fixture-card{
-  border:0;
-  padding:5px 0;
-  background:transparent;
-}
-
-.lineup-action{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  border-top:1px solid var(--line);
-  margin-top:13px;
-  padding-top:13px;
-}
-
-.lineup-action span{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.lineup-action button{
-  color:var(--yellow);
-  border-color:var(--yellow);
-  font-weight:800;
-}
-
-
-/* TRANSFER PAGE */
-
 .transfer-card{
-  transition:border-color .2s ease;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:15px;
+padding:16px;
+margin-bottom:14px;
 }
 
-.transfer-card:hover{
-  border-color:var(--yellow);
+.transfer-top,.transfer-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
 }
 
-.transfer-tabs{
-  margin:15px 0;
+.transfer-status,.transfer-tag{
+display:inline-block;
+color:var(--yellow);
+background:#f5d54712;
+border:1px solid #f5d54745;
+border-radius:20px;
+padding:5px 10px;
+font-size:10px;
+font-weight:900;
+letter-spacing:1px;
 }
 
-.transfer-status{
-  display:inline-block;
-  color:var(--yellow);
-  background:#f5d54712;
-  border:1px solid #f5d54745;
-  border-radius:20px;
-  padding:5px 10px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
+.transfer-date{
+color:var(--muted);
+font-size:11px;
 }
 
-.transfer-player-info .muted{
-  margin:5px 0 0;
+.transfer-player{
+display:flex;
+align-items:center;
+gap:13px;
+margin:18px 0;
 }
 
-.transfer-empty{
-  margin-top:12px;
+.transfer-player-photo,.transfer-player-fallback{
+width:55px;
+height:55px;
+border-radius:50%;
+object-fit:cover;
+background:var(--card2);
 }
+
+.transfer-player-fallback{
+display:grid;
+place-items:center;
+color:var(--yellow);
+font-weight:900;
+}
+
+.transfer-player h3{margin:0}
+
+.transfer-player-info .muted{margin:5px 0 0}
+
+.transfer-route{
+display:grid;
+grid-template-columns:1fr 35px 1fr;
+align-items:center;
+gap:10px;
+padding:14px 0;
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+}
+
+.transfer-club{
+display:flex;
+align-items:center;
+gap:9px;
+min-width:0;
+}
+
+.transfer-club img,.transfer-crest-fallback{
+width:35px;
+height:35px;
+object-fit:contain;
+flex-shrink:0;
+}
+
+.transfer-crest-fallback{
+display:grid;
+place-items:center;
+border-radius:50%;
+background:var(--card2);
+color:var(--yellow);
+font-size:10px;
+font-weight:900;
+}
+
+.transfer-club-label{
+font-size:9px;
+color:var(--muted);
+font-weight:800;
+}
+
+.transfer-club-name{
+font-size:12px;
+font-weight:850;
+overflow-wrap:anywhere;
+}
+
+.transfer-arrow{
+text-align:center;
+color:var(--yellow);
+font-size:22px;
+}
+
+.transfer-bottom{margin-top:15px}
+
+.transfer-fee span,.transfer-source span{
+display:block;
+color:var(--muted);
+font-size:11px;
+margin-bottom:5px;
+}
+
+.transfer-fee strong{font-size:13px}
+
+.transfer-source a{
+color:var(--yellow);
+font-size:11px;
+text-decoration:none;
+}
+
 /* MATCH CENTRE */
 
 .backdrop{
@@ -1039,9 +786,7 @@ font-size:12px;
 
 .detailrow strong{text-align:right}
 
-.tabs{
-margin:13px 0;
-}
+.tabs{margin:13px 0}
 
 .cards{
 display:grid;
@@ -1161,6 +906,124 @@ border-bottom:1px solid var(--line);
 font-size:12px;
 }
 
+/* MATCH CENTRE PREDICTIONS */
+
+.prediction-filters{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:8px 0 15px;
+scrollbar-width:none;
+}
+
+.prediction-filter{
+white-space:nowrap;
+font-size:12px;
+font-weight:800;
+}
+
+.prediction-card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:14px;
+padding:15px;
+margin-bottom:13px;
+}
+
+.prediction-card h3{
+font-size:15px;
+margin:0 0 12px;
+}
+
+.prediction-market{
+margin-top:15px;
+padding-top:12px;
+border-top:1px solid var(--line);
+}
+
+.prediction-market-title{
+font-size:12px;
+color:var(--yellow);
+font-weight:900;
+margin-bottom:9px;
+}
+
+.prediction-option{
+display:flex;
+justify-content:space-between;
+gap:12px;
+padding:9px 10px;
+margin:6px 0;
+background:var(--card2);
+border-radius:9px;
+font-size:12px;
+}
+
+.prediction-option strong{color:var(--green)}
+
+.prediction-confidence{
+display:inline-block;
+border:1px solid var(--line);
+border-radius:20px;
+padding:5px 9px;
+color:var(--yellow);
+font-size:10px;
+font-weight:900;
+}
+
+.prediction-score{
+font-size:16px;
+font-weight:900;
+color:var(--yellow);
+}
+
+.prediction-disclaimer{
+color:var(--muted);
+font-size:11px;
+line-height:1.6;
+margin-top:14px;
+}
+
+.prediction-analysis{
+color:var(--muted);
+font-size:12px;
+line-height:1.6;
+margin-top:12px;
+}
+
+/* ODDS */
+
+.odds-market{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:13px;
+padding:13px;
+margin-bottom:12px;
+}
+
+.odds-market h3{
+font-size:14px;
+margin:0 0 10px;
+}
+
+.odds-row{
+display:grid;
+grid-template-columns:1fr auto;
+gap:10px;
+padding:10px;
+background:var(--card2);
+border-radius:9px;
+margin-top:7px;
+font-size:12px;
+}
+
+.odds-value{
+color:var(--green);
+font-weight:900;
+}
+
+/* FOOTER */
+
 .site-footer{
 text-align:center;
 border-top:1px solid var(--line);
@@ -1182,7 +1045,6 @@ padding:10px 8px;
 }
 
 .fixture-time{font-size:12px}
-
 .fixture-time.live-time{font-size:16px}
 
 .fixture-team{gap:8px}
@@ -1194,17 +1056,12 @@ flex-basis:27px;
 }
 
 .fixture-team-name{font-size:14px}
-
 .fixture-scores{font-size:19px}
-
 .favourite{font-size:24px}
-
 .competition-name{font-size:16px}
 
 .news-featured-image{height:235px}
-
 .news-featured .news-placeholder{height:235px}
-
 .news-featured-title{font-size:21px}
 
 .news-horizontal{
@@ -1217,12 +1074,17 @@ min-height:125px;
 }
 
 .news-horizontal-content{padding:11px}
-
 .news-horizontal-title{font-size:15px}
-
 .news-meta{font-size:11px}
 
 .pitchgrid{grid-template-columns:1fr}
+
+.transfer-route{
+grid-template-columns:1fr 25px 1fr;
+gap:5px;
+}
+
+.transfer-club-name{font-size:11px}
 
 }
 
@@ -1230,56 +1092,20 @@ min-height:125px;
 .backdrop{align-items:center}
 .modal{border-radius:20px}
 }
-#transferTabs{
-  display:flex;
-  gap:10px;
-  overflow-x:auto;
-  position:relative;
-  z-index:5;
-}
-
-#transferTabs button{
-  position:relative;
-  z-index:6;
-  pointer-events:auto;
-  flex-shrink:0;
-  cursor:pointer;
-}
 </style>
 </head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2755206219184892"
-     crossorigin="anonymous"></script>
+
 <body>
 
 <div class="app">
 
 <header>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "name": "OutcomeChad Sports Services",
-      "alternateName": "OutcomeChad Sports",
-      "url": "https://outcomechadsports.com/",
-      "logo": "https://outcomechadsports.com/favicon.png",
-      "description": "A football information platform providing live scores, fixtures, match statistics, football news, transfer updates, expected lineups and match insights."
-    },
-    {
-      "@type": "WebSite",
-      "name": "OutcomeChad Sports",
-      "url": "https://outcomechadsports.com/"
-    }
-  ]
-}
-</script>
+
 <div class="brand">
 <img src="/favicon.png?v=6" alt="OutcomeChad Sports">
-
 <div>
 <div class="brandname">OutcomeChad Sports</div>
-<div class="sub">Live Scores · Predictions</div>
+<div class="sub">Live Scores · Match Insights</div>
 </div>
 </div>
 
@@ -1306,27 +1132,18 @@ min-height:125px;
 <section id="homePage">
 
 <div class="toolbar">
-
-<input
-id="search"
-class="search"
-type="search"
-placeholder="Search teams or competitions..."
->
-
+<input id="search" class="search" type="search" placeholder="Search teams or competitions...">
 <button id="refresh">↻ Refresh</button>
-
 </div>
 
 <div class="strip" id="dates"></div>
 
 <div class="filters">
-
 <button class="filter active" data-status="all">All matches</button>
 <button class="filter" data-status="live">Live</button>
 <button class="filter" data-status="scheduled">Upcoming</button>
 <button class="filter" data-status="finished">Finished</button>
-
+<button class="filter" data-status="favourites">Favourites</button>
 </div>
 
 <div class="filters" id="leagues"></div>
@@ -1351,13 +1168,11 @@ placeholder="Search teams or competitions..."
 <h2 class="news-heading">Football News</h2>
 
 <div class="news-categories" id="newsCategories">
-
 <button class="news-category active" data-category="all">All News</button>
 <button class="news-category" data-category="premier">Premier League</button>
 <button class="news-category" data-category="champions">Champions League</button>
 <button class="news-category" data-category="transfers">Transfers</button>
 <button class="news-category" data-category="international">International</button>
-
 </div>
 
 <div id="newsList">
@@ -1374,44 +1189,18 @@ placeholder="Search teams or competitions..."
 
 <section id="lineupsPage" hidden>
 
-  <div class="heading">
-    <span>Expected Lineups</span>
-    <button id="lineupRefresh">↻ Refresh</button>
-  </div>
-
-  <p class="muted">
-    Select a fixture to explore expected formations and available starting players.
-  </p>
-
-  <div id="lineupList">
-    <div class="loading">Loading fixtures...</div>
-  </div>
-
-</section>
-
-
-<!-- TRANSFERS -->
-
-<section id="transfersPage" hidden>
-
-  <div class="heading">
-    <span>Transfers Centre</span>
-    <button id="transferRefresh">↻ Refresh</button>
-  </div>
-
-  <p class="muted">
-    Follow reported transfer rumours and confirmed player moves.
-  </p>
-
-  <div class="tabs" id="transferTabs">
-  <button class="tab active" data-transfer-tab="rumours">
-    Transfer Rumours
-  </button>
+<div class="heading">
+<span>Expected Lineups</span>
+<button id="lineupRefresh">↻ Refresh</button>
 </div>
 
-  <div id="transferList">
-    <div class="loading">Loading transfers...</div>
-  </div>
+<p class="muted">
+Select a fixture to explore expected formations and available starting players.
+</p>
+
+<div id="lineupList">
+<div class="loading">Loading fixtures...</div>
+</div>
 
 </section>
 
@@ -1420,16 +1209,22 @@ placeholder="Search teams or competitions..."
 <section id="transfersPage" hidden>
 
 <div class="heading">
-<span>Transfer Rumours & Updates</span>
+<span>Transfers Centre</span>
 <button id="transferRefresh">↻ Refresh</button>
 </div>
 
-<div id="transferList"></div>
+<p class="muted">
+Follow reported transfer rumours and confirmed player moves.
+</p>
+
+<div id="transferList">
+<div class="loading">Loading transfers...</div>
+</div>
 
 </section>
 
 <footer class="site-footer">
-© 2026 OutcomeChadSports Services. All rights reserved.
+© 2026 OutcomeChad Sports Services. All rights reserved.
 </footer>
 
 </div>
@@ -1455,7 +1250,7 @@ placeholder="Search teams or competitions..."
 <script>
 'use strict';
 
-/* API */
+/* API ROUTES */
 
 const API={
 fixtures:'/api/football/fixtures',
@@ -1465,6 +1260,7 @@ events:'/api/football/events',
 lineups:'/api/football/lineups',
 insights:'/api/football/insights',
 matchData:'/api/football/match-data',
+predictions:'/api/football/predictions',
 news:'/api/football/news',
 transfers:'/api/football/transfers'
 };
@@ -1485,11 +1281,13 @@ news:[],
 newsPage:0,
 newsHasMore:false,
 newsLoading:false,
-newsCategory:'all'
+newsCategory:'all',
+prediction:null,
+predictionFilter:'all',
+predictionLoading:false
 };
 
 const $=s=>document.querySelector(s);
-
 const cache=new Map();
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
@@ -1504,7 +1302,7 @@ const pick=(...v)=>v.find(
 x=>x!==null&&x!==undefined&&x!==''
 );
 
-/* HELPERS */
+/* GENERAL HELPERS */
 
 function rows(p){
 
@@ -1512,14 +1310,17 @@ if(Array.isArray(p))return p;
 
 for(const k of [
 'data','results','matches','items',
-'response','news','transfers'
+'response','news','transfers',
+'fixtures','predictions'
 ]){
 
 if(Array.isArray(p?.[k]))return p[k];
 
 }
 
-return [];
+if(Array.isArray(p?.data?.data))return p.data.data;
+
+return[];
 
 }
 
@@ -1543,13 +1344,8 @@ return new Date(v<1e12?v*1000:v);
 
 let s=String(v);
 
-if(/^\d{10}$/.test(s)){
-return new Date(Number(s)*1000);
-}
-
-if(/^\d{13}$/.test(s)){
-return new Date(Number(s));
-}
+if(/^\d{10}$/.test(s))return new Date(Number(s)*1000);
+if(/^\d{13}$/.test(s))return new Date(Number(s));
 
 if(/^\d{4}-\d\d-\d\d \d\d:\d\d/.test(s)){
 s=s.replace(' ','T');
@@ -1584,193 +1380,28 @@ return String(n||'?')
 
 }
 
-/* MATCH NORMALIZATION */
+function safeURL(value){
 
-function normalize(m,i){
+try{
+const u=new URL(value);
+if(u.protocol==='https:'||u.protocol==='http:')return u.href;
+}catch{}
 
-const participants=Array.isArray(m.participants)
-?m.participants:[];
-
-const hp=participants.find(
-p=>p.meta?.location==='home'
-)||{};
-
-const ap=participants.find(
-p=>p.meta?.location==='away'
-)||{};
-
-const h=m.home||m.homeTeam||{};
-const a=m.away||m.awayTeam||{};
-
-const raw=String(pick(
-m.statusName,
-m.status,
-m.state?.name,
-m.state?.state,
-''
-)).toLowerCase();
-
-let status='scheduled';
-
-if(/finish|full.?time|after.?penalt|ended|^ft$|^aet$/.test(raw)){
-status='finished';
-}else if(/live|in.?play|playing|half|break|extra.?time|penalt|1st|2nd/.test(raw)){
-status='live';
-}else if(/cancel|postpon|abandon|suspend/.test(raw)){
-status='other';
-}
-
-const league=pick(
-m.competitionName,
-m.leagueName,
-m.league?.name,
-m.league,
-'Football'
-);
-
-return{
-
-id:String(pick(m.id,m.fixtureId,m.matchId,i)),
-
-home:String(pick(m.homeName,h.name,hp.name,'Home')),
-away:String(pick(m.awayName,a.name,ap.name,'Away')),
-
-homeId:String(pick(m.homeTeamId,m.homeTeamId,m.home_team_id,h.id,hp.id,'')),
-awayId:String(pick(m.awayTeamId,m.away_team_id,a.id,ap.id,'')),
-
-homeLogo:pick(m.homeLogo,h.logo,h.image_path,hp.image_path),
-awayLogo:pick(m.awayLogo,a.logo,a.image_path,ap.image_path),
-
-hs:pick(m.homeScore,m.home_score,m.scoreHome),
-as:pick(m.awayScore,m.away_score,m.scoreAway),
-
-status,
-statusText:pick(m.statusName,m.state?.name,m.status,''),
-
-minute:pick(m.minute,m.time?.minute),
-addedTime:pick(m.addedTime,m.added_time,m.time_added),
-
-date:pick(m.matchTime,m.startingAt,m.starting_at,m.startTime,m.date,m.kickoff,m.timestamp),
-
-competition:String(typeof league==='object'?league.name:league),
-
-leagueLogo:pick(m.leagueLogo,m.league?.image_path),
-
-leagueId:pick(m.leagueId,m.league_id,m.league?.id),
-
-stageName:pick(m.stageName,m.stage?.name,''),
-
-groupName:pick(m.groupName,m.group?.name,''),
-
-roundName:pick(m.roundName,m.round?.name,m.round,''),
-
-venue:pick(m.venue?.name,m.venue,'—'),
-
-raw:m
-
-};
+return'';
 
 }
 
-/* MATCH CLOCK */
+function percentage(v){
 
-function matchClock(m){
+if(v===null||v===undefined||v==='')return'—';
 
-const state=String(m.statusText||'').toLowerCase();
+const n=Number(v);
 
-if(/half.?time|halftime|^ht$/.test(state)){
-return'HT';
-}
+if(!Number.isFinite(n))return'—';
 
-if(m.status==='finished'){
-return'FT';
-}
+const result=n<=1?n*100:n;
 
-if(m.status==='other'){
-return'—';
-}
-
-if(m.status==='scheduled'){
-return formatTime(m.date);
-}
-
-if(m.minute!==null&&m.minute!==undefined&&m.minute!==''){
-
-let minute=String(m.minute);
-
-if(
-m.addedTime!==null&&
-m.addedTime!==undefined&&
-m.addedTime!==''&&
-!minute.includes('+')
-){
-minute+='+'+m.addedTime;
-}
-
-return minute+"'";
-
-}
-
-if(/extra.?time/.test(state)){
-return'ET';
-}
-
-return'LIVE';
-
-}
-
-/* DATE NAVIGATION */
-
-function drawDates(){
-
-const now=new Date();
-
-const dates=Array.from({length:7},(_,i)=>{
-
-const d=new Date(now);
-
-d.setDate(now.getDate()+i-2);
-
-return d;
-
-});
-
-$('#dates').innerHTML=dates.map(d=>`
-
-<button
-class="date ${dateKey(d)===dateKey(S.date)?'active':''}"
-data-date="${dateKey(d)}"
->
-
-${
-dateKey(d)===dateKey(now)
-?'Today':
-dateKey(d)===dateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1))
-?'Tomorrow':
-d.toLocaleDateString(undefined,{
-weekday:'short',
-month:'short',
-day:'numeric'
-})
-}
-
-</button>
-
-`).join('');
-
-$('#dates').querySelectorAll('[data-date]').forEach(b=>{
-
-b.onclick=()=>{
-
-S.date=new Date(b.dataset.date+'T12:00:00');
-
-drawDates();
-
-loadMatches();
-
-};
-
-});
+return Math.max(0,Math.min(100,result)).toFixed(1)+'%';
 
 }
 
@@ -1802,23 +1433,186 @@ return p;
 
 }
 
+/* MATCH NORMALIZATION */
+
+function normalize(m,i){
+
+const participants=Array.isArray(m.participants)?m.participants:[];
+
+const hp=participants.find(p=>p.meta?.location==='home')||{};
+const ap=participants.find(p=>p.meta?.location==='away')||{};
+
+const h=m.home||m.homeTeam||{};
+const a=m.away||m.awayTeam||{};
+
+const raw=String(pick(
+m.statusName,
+m.status?.name,
+m.status,
+m.state?.name,
+m.state?.state,
+''
+)).toLowerCase();
+
+let status='scheduled';
+
+if(/finish|full.?time|after.?penalt|ended|^ft$|^aet$/.test(raw)){
+status='finished';
+}else if(/live|in.?play|playing|half|break|extra.?time|penalt|1st|2nd/.test(raw)){
+status='live';
+}else if(/cancel|postpon|abandon|suspend/.test(raw)){
+status='other';
+}
+
+const league=pick(
+m.competitionName,
+m.leagueName,
+m.league?.name,
+m.league,
+'Football'
+);
+
+return{
+
+id:String(pick(m.id,m.fixtureId,m.fixture_id,m.matchId,i)),
+
+home:String(pick(m.homeName,h.name,hp.name,'Home')),
+away:String(pick(m.awayName,a.name,ap.name,'Away')),
+
+homeId:String(pick(m.homeTeamId,m.home_team_id,h.id,hp.id,'')),
+awayId:String(pick(m.awayTeamId,m.away_team_id,a.id,ap.id,'')),
+
+homeLogo:pick(m.homeLogo,h.logo,h.image_path,hp.image_path),
+awayLogo:pick(m.awayLogo,a.logo,a.image_path,ap.image_path),
+
+hs:pick(m.homeScore,m.home_score,m.scoreHome,m.scores?.home),
+as:pick(m.awayScore,m.away_score,m.scoreAway,m.scores?.away),
+
+status,
+statusText:pick(m.statusName,m.status?.name,m.state?.name,m.status,''),
+
+minute:pick(m.minute,m.time?.minute),
+addedTime:pick(m.addedTime,m.added_time,m.time_added),
+
+date:pick(m.matchTime,m.startingAt,m.starting_at,m.startTime,m.date,m.kickoff,m.timestamp),
+
+competition:String(typeof league==='object'?league.name:league),
+
+leagueLogo:pick(m.leagueLogo,m.league?.image_path),
+leagueId:pick(m.leagueId,m.league_id,m.league?.id),
+
+stageName:pick(m.stageName,m.stage?.name,''),
+groupName:pick(m.groupName,m.group?.name,''),
+roundName:pick(m.roundName,m.round?.name,m.round,''),
+
+venue:pick(m.venue?.name,m.venue,'—'),
+
+raw:m
+
+};
+
+}
+
+/* MATCH CLOCK */
+
+function matchClock(m){
+
+const state=String(m.statusText||'').toLowerCase();
+
+if(/half.?time|halftime|^ht$/.test(state))return'HT';
+if(m.status==='finished')return'FT';
+if(m.status==='other')return'—';
+if(m.status==='scheduled')return formatTime(m.date);
+
+if(m.minute!==null&&m.minute!==undefined&&m.minute!==''){
+
+let minute=String(m.minute);
+
+if(
+m.addedTime!==null&&
+m.addedTime!==undefined&&
+m.addedTime!==''&&
+!minute.includes('+')
+){
+minute+='+'+m.addedTime;
+}
+
+return minute+"'";
+
+}
+
+if(/extra.?time/.test(state))return'ET';
+
+return'LIVE';
+
+}
+
+/* DATE NAVIGATION */
+
+function drawDates(){
+
+const now=new Date();
+
+const dates=Array.from({length:7},(_,i)=>{
+
+const d=new Date(now);
+d.setDate(now.getDate()+i-2);
+
+return d;
+
+});
+
+$('#dates').innerHTML=dates.map(d=>`
+
+<button
+class="date ${dateKey(d)===dateKey(S.date)?'active':''}"
+data-date="${dateKey(d)}">
+
+${
+dateKey(d)===dateKey(now)
+?'Today':
+dateKey(d)===dateKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1))
+?'Tomorrow':
+d.toLocaleDateString(undefined,{
+weekday:'short',
+month:'short',
+day:'numeric'
+})
+}
+
+</button>
+
+`).join('');
+
+$('#dates').querySelectorAll('[data-date]').forEach(b=>{
+
+b.onclick=()=>{
+
+S.date=new Date(b.dataset.date+'T12:00:00');
+
+drawDates();
+loadMatches();
+
+};
+
+});
+
+}
+
 /* MATCH LOADING */
 
 async function loadMatches(){
 
 const request=++S.request;
 
-$('#list').innerHTML=
-'<div class="loading">Loading football matches...</div>';
+$('#list').innerHTML='<div class="loading">Loading football matches...</div>';
 
 try{
 
 const url=new URL(API.fixtures,location.origin);
-
 url.searchParams.set('date',dateKey(S.date));
 
 const payload=await fetchJSON(url);
-
 let matches=rows(payload).map(normalize);
 
 if(dateKey(S.date)===dateKey(new Date())){
@@ -1826,7 +1620,6 @@ if(dateKey(S.date)===dateKey(new Date())){
 try{
 
 const livePayload=await fetchJSON(API.live);
-
 const liveMatches=rows(livePayload).map(normalize);
 
 const map=new Map(matches.map(m=>[m.id,m]));
@@ -1838,22 +1631,17 @@ const old=map.get(m.id);
 if(old){
 
 Object.assign(old,{
-
 hs:m.hs??old.hs,
 as:m.as??old.as,
-
 status:m.status,
 statusText:m.statusText||old.statusText,
-
 minute:m.minute??old.minute,
 addedTime:m.addedTime??old.addedTime
-
 });
 
 }else{
 
 matches.push(m);
-
 map.set(m.id,m);
 
 }
@@ -1874,9 +1662,7 @@ S.matches=matches;
 
 renderMatches();
 
-if(S.page==='lineups'){
-renderLineupFixtures();
-}
+if(S.page==='lineups')renderLineupFixtures();
 
 }catch(e){
 
@@ -1888,8 +1674,7 @@ $('#list').innerHTML=`
 <div class="error">
 Unable to load matches.<br>
 ${esc(e.message)}
-</div>
-`;
+</div>`;
 
 $('#count').textContent='0 matches';
 
@@ -1902,15 +1687,9 @@ $('#count').textContent='0 matches';
 function getFavourites(){
 
 try{
-
-return JSON.parse(
-localStorage.getItem('outcomechad_favourites')||'[]'
-);
-
+return JSON.parse(localStorage.getItem('outcomechad_favourites')||'[]');
 }catch{
-
 return[];
-
 }
 
 }
@@ -1923,10 +1702,7 @@ const next=fav.includes(id)
 ?fav.filter(x=>x!==id)
 :[...fav,id];
 
-localStorage.setItem(
-'outcomechad_favourites',
-JSON.stringify(next)
-);
+localStorage.setItem('outcomechad_favourites',JSON.stringify(next));
 
 return next;
 
@@ -1945,14 +1721,12 @@ S.status==='all'||
 m.status===S.status||
 (S.status==='favourites'&&favourites.includes(m.id));
 
-const leagueOK=
-S.league==='all'||
-m.competition===S.league;
+const leagueOK=S.league==='all'||m.competition===S.league;
 
-const searchOK=
-`${m.home} ${m.away} ${m.competition} ${m.groupName} ${m.stageName}`
-.toLowerCase()
-.includes(S.search.toLowerCase().trim());
+const searchOK=`
+${m.home} ${m.away} ${m.competition}
+${m.groupName} ${m.stageName}
+`.toLowerCase().includes(S.search.toLowerCase().trim());
 
 return statusOK&&leagueOK&&searchOK;
 
@@ -1966,12 +1740,10 @@ function teamLogo(name,url){
 
 return url
 ?`
-<img
-src="${esc(url)}"
+<img src="${esc(url)}"
 alt=""
 loading="lazy"
-onerror="this.outerHTML='<span class=&quot;fallback&quot;>${esc(initials(name))}</span>"
->
+onerror="this.outerHTML='<span class=&quot;fallback&quot;>${esc(initials(name))}</span>">
 `
 :`<span class="fallback">${esc(initials(name))}</span>`;
 
@@ -1981,27 +1753,18 @@ onerror="this.outerHTML='<span class=&quot;fallback&quot;>${esc(initials(name))}
 
 function competitionHeader(m,subtitle){
 
-const logo=m.leagueLogo;
-
 return`
 
 <div class="competition-heading">
 
-${logo
-?`<img class="competition-logo" src="${esc(logo)}" alt="" loading="lazy">`
+${m.leagueLogo
+?`<img class="competition-logo" src="${esc(m.leagueLogo)}" alt="" loading="lazy">`
 :`<div class="competition-fallback">⚽</div>`
 }
 
 <div>
-
-<div class="competition-name">
-${esc(m.competition)}
-</div>
-
-<div class="competition-subtitle">
-${esc(subtitle||m.country||'Football')}
-</div>
-
+<div class="competition-name">${esc(m.competition)}</div>
+<div class="competition-subtitle">${esc(subtitle||'Football')}</div>
 </div>
 
 <div class="competition-arrow">›</div>
@@ -2017,74 +1780,47 @@ ${esc(subtitle||m.country||'Football')}
 function matchHTML(m){
 
 const clock=matchClock(m);
-
 const live=m.status==='live';
-
 const finished=m.status==='finished';
-
 const fav=getFavourites().includes(m.id);
 
 return`
 
-<article class="fixture-card
-${live?'live-card':''}
-${finished?'finished-card':''}"
+<article class="fixture-card ${live?'live-card':''} ${finished?'finished-card':''}"
 data-fixture="${esc(m.id)}">
 
-<div class="fixture-time
-${live?'live-time':''}
-${clock==='HT'?'halftime':''}">
-
+<div class="fixture-time ${live?'live-time':''} ${clock==='HT'?'halftime':''}">
 ${esc(clock)}
-
 </div>
 
 <div class="fixture-teams">
 
 <div class="fixture-team">
-
 ${teamLogo(m.home,m.homeLogo)}
-
-<span class="fixture-team-name">
-${esc(m.home)}
-</span>
-
+<span class="fixture-team-name">${esc(m.home)}</span>
 </div>
 
 <div class="fixture-team">
-
 ${teamLogo(m.away,m.awayLogo)}
-
-<span class="fixture-team-name">
-${esc(m.away)}
-</span>
-
+<span class="fixture-team-name">${esc(m.away)}</span>
 </div>
 
 </div>
 
 <div class="fixture-scores">
-
 <span>${esc(m.hs??'')}</span>
 <span>${esc(m.as??'')}</span>
-
 </div>
 
-<button
-class="favourite ${fav?'saved':''}"
+<button class="favourite ${fav?'saved':''}"
 data-favourite="${esc(m.id)}"
-aria-label="Toggle favourite"
->
-
+aria-label="Toggle favourite">
 ${fav?'★':'☆'}
-
 </button>
 
-<button
-class="match-open"
+<button class="match-open"
 data-open-match="${esc(m.id)}"
-aria-label="Open match centre"
-></button>
+aria-label="Open match centre"></button>
 
 </article>
 
@@ -2100,28 +1836,19 @@ const competitions=[
 ...new Set(S.matches.map(m=>m.competition))
 ].sort();
 
-if(
-S.league!=='all'&&
-!competitions.includes(S.league)
-){
+if(S.league!=='all'&&!competitions.includes(S.league)){
 S.league='all';
 }
 
 $('#leagues').innerHTML=`
 
-<button
-class="filter ${S.league==='all'?'active':''}"
-data-league="all"
->
+<button class="filter ${S.league==='all'?'active':''}" data-league="all">
 All competitions
 </button>
 
 `+competitions.map(n=>`
 
-<button
-class="filter ${S.league===n?'active':''}"
-data-league="${esc(n)}"
->
+<button class="filter ${S.league===n?'active':''}" data-league="${esc(n)}">
 ${esc(n)}
 </button>
 
@@ -2129,19 +1856,14 @@ ${esc(n)}
 
 const list=filteredMatches();
 
-$('#count').textContent=
-`${list.length} matches`;
+$('#count').textContent=`${list.length} matches`;
 
 if(!list.length){
 
-$('#list').innerHTML=
-'<div class="empty">No matches found for this selection.</div>';
-
+$('#list').innerHTML='<div class="empty">No matches found for this selection.</div>';
 return;
 
 }
-
-/* GROUP BY COMPETITION AND GROUP */
 
 const groups=new Map();
 
@@ -2151,18 +1873,13 @@ const subtitle=pick(
 m.groupName,
 m.stageName,
 m.roundName,
-m.country,
 'Fixtures'
 );
 
 const key=m.competition+'|'+subtitle;
 
 if(!groups.has(key)){
-groups.set(key,{
-match:m,
-subtitle,
-matches:[]
-});
+groups.set(key,{match:m,subtitle,matches:[]});
 }
 
 groups.get(key).matches.push(m);
@@ -2176,9 +1893,7 @@ $('#list').innerHTML=[...groups.values()].map(g=>`
 ${competitionHeader(g.match,g.subtitle)}
 
 <div class="competition-matches">
-
 ${g.matches.map(matchHTML).join('')}
-
 </div>
 
 </section>
@@ -2197,9 +1912,7 @@ $('#list').querySelectorAll('[data-open-match]').forEach(b=>{
 
 b.onclick=()=>{
 
-const m=S.matches.find(
-x=>x.id===b.dataset.openMatch
-);
+const m=S.matches.find(x=>x.id===b.dataset.openMatch);
 
 if(m)openCentre(m);
 
@@ -2210,11 +1923,8 @@ if(m)openCentre(m);
 $('#list').querySelectorAll('[data-favourite]').forEach(b=>{
 
 b.onclick=()=>{
-
 saveFavourite(b.dataset.favourite);
-
 renderMatches();
-
 };
 
 });
@@ -2226,42 +1936,29 @@ renderMatches();
 function openCentre(m,tab='overview'){
 
 S.selected=m;
-
 S.tab=tab;
+S.prediction=null;
+S.predictionFilter='all';
 
-$('#modalTitle').textContent=
-m.competition+' · Match Centre';
+$('#modalTitle').textContent=m.competition+' · Match Centre';
 
 $('#scoreboard').innerHTML=`
 
 <div class="scoreboard">
 
 <div class="scoreteam">
-
 ${teamLogo(m.home,m.homeLogo)}
-
 ${esc(m.home)}
-
 </div>
 
 <div>
-
-<div class="bigscore">
-${esc(m.hs??'–')} : ${esc(m.as??'–')}
-</div>
-
-<div class="muted" style="text-align:center">
-${esc(matchClock(m))}
-</div>
-
+<div class="bigscore">${esc(m.hs??'–')} : ${esc(m.as??'–')}</div>
+<div class="muted" style="text-align:center">${esc(matchClock(m))}</div>
 </div>
 
 <div class="scoreteam">
-
 ${teamLogo(m.away,m.awayLogo)}
-
 ${esc(m.away)}
-
 </div>
 
 </div>
@@ -2269,11 +1966,9 @@ ${esc(m.away)}
 `;
 
 $('#backdrop').classList.add('open');
-
 document.body.style.overflow='hidden';
 
 drawTabs();
-
 drawPanel();
 
 }
@@ -2281,14 +1976,12 @@ drawPanel();
 function closeCentre(){
 
 $('#backdrop').classList.remove('open');
-
 document.body.style.overflow='';
-
 S.selected=null;
 
 }
 
-/* TABS */
+/* MATCH CENTRE TABS */
 
 function drawTabs(){
 
@@ -2304,8 +1997,7 @@ const tabs=[
 
 $('#tabs').innerHTML=tabs.map(([id,label])=>`
 
-<button class="tab ${S.tab===id?'active':''}"
-data-tab="${id}">
+<button class="tab ${S.tab===id?'active':''}" data-tab="${id}">
 ${label}
 </button>
 
@@ -2318,7 +2010,6 @@ b.onclick=()=>{
 S.tab=b.dataset.tab;
 
 drawTabs();
-
 drawPanel();
 
 };
@@ -2328,23 +2019,21 @@ drawPanel();
 }
 
 function empty(s){
-
 return`<div class="empty">${esc(s)}</div>`;
-
 }
 
 function detail(k,v){
 
 return`
-
 <div class="detailrow">
 <span>${esc(k)}</span>
 <strong>${esc(v??'—')}</strong>
 </div>
-
 `;
 
 }
+
+/* MATCH DETAIL REQUESTS */
 
 async function getDetail(m,kind){
 
@@ -2352,12 +2041,11 @@ const key=m.id+':'+kind;
 
 if(cache.has(key))return cache.get(key);
 
-const url=
-kind==='insights'
-?API.insights:
-kind==='predictions'||kind==='odds'
-?API.matchData:
-API[kind];
+const url=kind==='insights'
+?API.insights
+:API[kind];
+
+if(!url)throw Error('This match information is not configured.');
 
 const p=await fetchJSON(
 `${url}?matchId=${encodeURIComponent(m.id)}`
@@ -2391,20 +2079,14 @@ return empty('Expected lineups have not been published yet.');
 const participants=d.participants||m.raw.participants||[];
 
 const homeId=String(
-m.homeId||
-participants.find(x=>x.meta?.location==='home')?.id||
-''
+m.homeId||participants.find(x=>x.meta?.location==='home')?.id||''
 );
 
 const awayId=String(
-m.awayId||
-participants.find(x=>x.meta?.location==='away')?.id||
-''
+m.awayId||participants.find(x=>x.meta?.location==='away')?.id||''
 );
 
-const tid=x=>String(
-pick(x.team_id,x.participant_id,x.team?.id,'')
-);
+const tid=x=>String(pick(x.team_id,x.participant_id,x.team?.id,''));
 
 return`
 
@@ -2415,17 +2097,12 @@ ${[
 {name:m.away,id:awayId}
 ].map(side=>{
 
-const players=arr.filter(
-x=>tid(x)===side.id
-);
-
+const players=arr.filter(x=>tid(x)===side.id);
 const groups=new Map();
 
 players.forEach(x=>{
 
-const line=Number(
-String(x.formation_field||'').split(':')[0]
-);
+const line=Number(String(x.formation_field||'').split(':')[0]);
 
 if(!line)return;
 
@@ -2444,15 +2121,12 @@ return`
 <h3>${esc(side.name)}</h3>
 
 <div class="formation">
-${ordered.length>1
-?ordered.slice(1).map(x=>x[1].length).join('-')
-:'Formation unavailable'}
+${ordered.length>1?ordered.slice(1).map(x=>x[1].length).join('-'):'Formation unavailable'}
 </div>
 
 ${ordered.length?`
 
 <div class="pitch">
-
 <div class="half"></div>
 <div class="circle"></div>
 
@@ -2465,21 +2139,10 @@ ${ordered.map(([,players])=>`
 ${players.map(x=>`
 
 <div class="player">
-
-<div class="shirt">
-${esc(pick(x.jersey_number,x.number,'–'))}
-</div>
-
+<div class="shirt">${esc(pick(x.jersey_number,x.number,'–'))}</div>
 <div class="playername">
-${esc(pick(
-x.player_name,
-x.player?.display_name,
-x.player?.name,
-x.name,
-'Player'
-))}
+${esc(pick(x.player_name,x.player?.display_name,x.player?.name,x.name,'Player'))}
 </div>
-
 </div>
 
 `).join('')}
@@ -2489,7 +2152,6 @@ x.name,
 `).join('')}
 
 </div>
-
 </div>
 
 `:empty('Player positions unavailable.')}
@@ -2510,11 +2172,7 @@ x.name,
 
 function renderStats(m,p){
 
-const a=rows(
-p?.data?.statistics||
-p?.statistics||
-p
-);
+const a=rows(p?.data?.statistics||p?.statistics||p);
 
 if(!a.length)return empty('Statistics unavailable.');
 
@@ -2553,15 +2211,9 @@ const a=rows(p?.data?.events||p?.events||p);
 return a.length?a.map(x=>`
 
 <div class="event">
-
-<strong>
-${esc(pick(x.minute,x.time?.minute,'—'))}'
-</strong>
-
+<strong>${esc(pick(x.minute,x.time?.minute,'—'))}'</strong>
 · ${esc(pick(x.type?.name,x.type_name,'Event'))}
-
 · ${esc(pick(x.player_name,x.player?.name,''))}
-
 </div>
 
 `).join(''):empty('No match events available.');
@@ -2570,196 +2222,540 @@ ${esc(pick(x.minute,x.time?.minute,'—'))}'
 
 /* INSIGHTS */
 
-function renderInsights(p, m) {
-  const d = p?.data || p || {};
+function renderInsights(p,m){
 
-  const form = d.recentForm || {};
+const d=p?.data||p||{};
+const form=d.recentForm||{};
 
-  const homeForm = Array.isArray(form.home)
-    ? form.home
-    : [];
+const homeForm=Array.isArray(form.home)?form.home:[];
+const awayForm=Array.isArray(form.away)?form.away:[];
+const h2h=Array.isArray(d.headToHead)?d.headToHead:[];
 
-  const awayForm = Array.isArray(form.away)
-    ? form.away
-    : [];
+function badge(result){
 
-  const h2h = Array.isArray(d.headToHead)
-    ? d.headToHead
-    : [];
+const r=String(result||'N').toUpperCase();
 
-  function badge(result) {
-    const r = String(result || 'N').toUpperCase();
+const colors={
+W:'#52d69a',
+D:'#f5d547',
+L:'#ff7070',
+N:'#a1a3b4'
+};
 
-    const colors = {
-      W: '#52d69a',
-      D: '#f5d547',
-      L: '#ff7070',
-      N: '#a1a3b4'
-    };
+const color=colors[r]||colors.N;
 
-    const color = colors[r] || colors.N;
+return`
+<span style="
+display:inline-grid;
+place-items:center;
+width:32px;
+height:32px;
+border-radius:8px;
+background:${color}20;
+color:${color};
+font-weight:900;">
+${esc(r)}
+</span>
+`;
 
-    return `
-      <span style="
-        display:inline-grid;
-        place-items:center;
-        width:32px;
-        height:32px;
-        border-radius:8px;
-        background:${color}20;
-        color:${color};
-        font-weight:900;
-      ">${esc(r)}</span>
-    `;
-  }
-
-  function teamForm(title, matches) {
-
-    if (!matches.length) {
-      return `
-        <div class="content-card">
-          <h3>${esc(title)}</h3>
-          <p class="muted">Recent results unavailable.</p>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="content-card">
-
-        <h3>${esc(title)} — Last 5 Matches</h3>
-
-        <div style="display:grid;gap:10px">
-
-          ${matches.map(match => `
-            <div style="
-              display:flex;
-              justify-content:space-between;
-              align-items:center;
-              gap:12px;
-              padding:12px;
-              background:var(--card2);
-              border-radius:12px;
-            ">
-
-              <div style="min-width:0">
-
-                <strong>${esc(match.opponent || 'Opponent')}</strong>
-
-                <div class="muted">
-                  ${esc(match.homeAway || '')}
-                  ${match.score ? ' · ' + esc(match.score) : ''}
-                </div>
-
-              </div>
-
-              ${badge(match.result)}
-
-            </div>
-          `).join('')}
-
-        </div>
-
-      </div>
-    `;
-  }
-
-  return `
-
-    <h3>Match Insights</h3>
-
-    <p class="muted">
-      Recent form and head-to-head information.
-    </p>
-
-    ${teamForm(m.home, homeForm)}
-
-    ${teamForm(m.away, awayForm)}
-
-    <h3 style="margin-top:22px">
-      Head-to-Head
-    </h3>
-
-    ${
-      h2h.length
-        ? h2h.map(match => `
-          <div class="detailrow">
-
-            <div>
-              <strong>
-                ${esc(match.home)}
-                vs
-                ${esc(match.away)}
-              </strong>
-
-              <div class="muted">
-                ${esc(match.date || '')}
-              </div>
-            </div>
-
-            <strong>
-              ${esc(match.score || '—')}
-            </strong>
-
-          </div>
-        `).join('')
-        : empty('No previous meetings available.')
-    }
-
-  `;
 }
 
-/* PREDICTIONS */
+function teamForm(title,matches){
 
-function renderPredictions(p,m){
+if(!matches.length){
 
-const d=p?.data?.predictions||p?.predictions;
+return`
+<div class="content-card">
+<h3>${esc(title)}</h3>
+<p class="muted">Recent results unavailable.</p>
+</div>
+`;
 
-if(!d)return empty('No predictions available.');
-
-const ft=d.fulltimeResult||{};
-
-const pct=v=>v==null?'—':Number(v).toFixed(1)+'%';
+}
 
 return`
 
-<h3>Match Predictions</h3>
+<div class="content-card">
 
-<p class="muted">Probabilities are estimates, not guarantees.</p>
+<h3>${esc(title)} — Last 5 Matches</h3>
 
-${detail(m.home,pct(ft.home))}
-${detail('Draw',pct(ft.draw))}
-${detail(m.away,pct(ft.away))}
+<div style="display:grid;gap:10px">
+
+${matches.map(match=>`
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:12px;
+background:var(--card2);
+border-radius:12px;">
+
+<div style="min-width:0">
+<strong>${esc(match.opponent||'Opponent')}</strong>
+<div class="muted">
+${esc(match.homeAway||'')}
+${match.score?' · '+esc(match.score):''}
+</div>
+</div>
+
+${badge(match.result)}
+
+</div>
+
+`).join('')}
+
+</div>
+</div>
 
 `;
 
 }
 
-/* ODDS */
+return`
 
-function renderOdds(p){
+<h3>Match Insights</h3>
 
-const o=p?.data?.odds||p?.odds||{};
+<p class="muted">Recent form and head-to-head information.</p>
 
-const markets=o.preMatch?.byMarket||o.inPlay?.byMarket||{};
+${teamForm(m.home,homeForm)}
+${teamForm(m.away,awayForm)}
 
-return Object.keys(markets).length
+<h3 style="margin-top:22px">Head-to-Head</h3>
 
-?Object.entries(markets).map(([name,items])=>`
+${
+h2h.length
+?h2h.map(match=>`
 
-<h4>${esc(name)}</h4>
-
-${(Array.isArray(items)?items:[]).map(x=>
-detail(pick(x.name,x.label,'Selection'),x.value)
-).join('')}
+<div class="detailrow">
+<div>
+<strong>${esc(match.home)} vs ${esc(match.away)}</strong>
+<div class="muted">${esc(match.date||'')}</div>
+</div>
+<strong>${esc(match.score||'—')}</strong>
+</div>
 
 `).join('')
+:empty('No previous meetings available.')
+}
 
-:empty('No odds available.');
+`;
 
 }
 
-/* MATCH CENTRE CONTENT */
+/* PREDICTION DATA */
+
+function predictionRows(payload){
+
+if(Array.isArray(payload?.predictions))return payload.predictions;
+if(Array.isArray(payload?.data?.predictions))return payload.data.predictions;
+if(Array.isArray(payload?.data))return payload.data;
+if(Array.isArray(payload?.fixtures))return payload.fixtures;
+
+return rows(payload);
+
+}
+
+function predictionFixtureId(p){
+
+return String(pick(
+p.fixtureId,
+p.fixture_id,
+p.matchId,
+p.match_id,
+p.fixture?.id,
+p.match?.id,
+p.id,
+''
+));
+
+}
+
+function getPredictionObject(p){
+
+return p.prediction||p.predictions||p;
+
+}
+
+function findSelectedPrediction(payload,m){
+
+const list=predictionRows(payload);
+
+const match=list.find(p=>predictionFixtureId(p)===String(m.id));
+
+if(match)return getPredictionObject(match);
+
+/* Some API responses return a single fixture object. */
+
+const direct=payload?.prediction||payload?.data?.prediction;
+
+if(direct){
+
+const id=predictionFixtureId(payload?.data||payload);
+
+if(!id||id===String(m.id))return direct;
+
+}
+
+return null;
+
+}
+
+/* LOAD PREDICTIONS FOR SELECTED FIXTURE */
+
+async function loadSelectedPrediction(m){
+
+const panel=$('#panel');
+
+panel.innerHTML='<div class="loading">Loading match predictions...</div>';
+
+try{
+
+const matchDate=parseDate(m.date);
+const date=matchDate?dateKey(matchDate):dateKey(new Date());
+
+const url=new URL(API.predictions,location.origin);
+
+url.searchParams.set('date',date);
+url.searchParams.set('days','7');
+
+const payload=await fetchJSON(url);
+
+if(S.selected?.id!==m.id||S.tab!=='predictions')return;
+
+const prediction=findSelectedPrediction(payload,m);
+
+if(!prediction){
+
+panel.innerHTML=empty(
+'No prediction is available for this fixture yet. Try again later.'
+);
+
+return;
+
+}
+
+S.prediction=prediction;
+S.predictionFilter='all';
+
+renderPredictions();
+
+}catch(e){
+
+if(S.selected?.id!==m.id||S.tab!=='predictions')return;
+
+console.error('Prediction loading error:',e);
+
+panel.innerHTML=`
+<div class="error">
+Could not load predictions.<br>
+${esc(e.message)}
+</div>
+`;
+
+}
+
+}
+
+/* PREDICTION MARKETS */
+
+function predictionMarket(title,items){
+
+return`
+
+<div class="prediction-market">
+
+<div class="prediction-market-title">${esc(title)}</div>
+
+${items.map(([label,value])=>`
+
+<div class="prediction-option">
+<span>${esc(label)}</span>
+<strong>${esc(percentage(value))}</strong>
+</div>
+
+`).join('')}
+
+</div>
+
+`;
+
+}
+
+function renderPredictions(){
+
+const panel=$('#panel');
+const p=S.prediction;
+const m=S.selected;
+
+if(!p||!m){
+
+panel.innerHTML=empty('No predictions available.');
+return;
+
+}
+
+const probabilities=p.probabilities||{};
+const outcome=probabilities.outcome||{};
+const goals=probabilities.goals||{};
+const btts=probabilities.bothTeamsToScore||{};
+const scores=Array.isArray(probabilities.correctScores)
+?probabilities.correctScores:[];
+
+const expected=p.expectedGoals||{};
+const confidence=p.confidence||{};
+
+const filter=S.predictionFilter;
+
+let markets='';
+
+if(filter==='all'||filter==='1x2'){
+
+markets+=predictionMarket('MATCH RESULT',[
+[m.home,outcome.home],
+['Draw',outcome.draw],
+[m.away,outcome.away]
+]);
+
+}
+
+if(filter==='all'||filter==='goals'){
+
+markets+=predictionMarket('GOALS MARKETS',[
+['Over 1.5 Goals',goals.over15],
+['Under 1.5 Goals',goals.under15],
+['Over 2.5 Goals',goals.over25],
+['Under 2.5 Goals',goals.under25],
+['Over 3.5 Goals',goals.over35],
+['Under 3.5 Goals',goals.under35]
+]);
+
+markets+=`
+
+<div class="prediction-market">
+
+<div class="prediction-market-title">EXPECTED GOALS</div>
+
+<div class="prediction-option">
+<span>${esc(m.home)}</span>
+<strong>${esc(expected.home??'—')}</strong>
+</div>
+
+<div class="prediction-option">
+<span>${esc(m.away)}</span>
+<strong>${esc(expected.away??'—')}</strong>
+</div>
+
+<div class="prediction-option">
+<span>Total expected goals</span>
+<strong>${esc(expected.total??'—')}</strong>
+</div>
+
+</div>
+
+`;
+
+}
+
+if(filter==='all'||filter==='btts'){
+
+markets+=predictionMarket('BOTH TEAMS TO SCORE',[
+['Yes',btts.yes],
+['No',btts.no]
+]);
+
+}
+
+if(filter==='all'||filter==='correct'){
+
+markets+=`
+
+<div class="prediction-market">
+
+<div class="prediction-market-title">CORRECT SCORE ESTIMATES</div>
+
+${
+scores.length
+?scores.slice(0,5).map(x=>`
+
+<div class="prediction-option">
+<span class="prediction-score">${esc(x.score||'—')}</span>
+<strong>${esc(percentage(x.probability))}</strong>
+</div>
+
+`).join('')
+:empty('Correct score estimates unavailable.')
+}
+
+</div>
+
+`;
+
+}
+
+panel.innerHTML=`
+
+<div class="prediction-card">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;">
+
+<h3>OutcomeChad Match Predictions</h3>
+
+<span class="prediction-confidence">
+${esc(confidence.level||'Statistical estimate')}
+</span>
+
+</div>
+
+<p class="muted">
+${esc(m.home)} vs ${esc(m.away)}
+</p>
+
+<div class="prediction-filters" id="predictionFilters">
+
+<button class="prediction-filter ${filter==='all'?'active':''}" data-pred-filter="all">
+All
+</button>
+
+<button class="prediction-filter ${filter==='1x2'?'active':''}" data-pred-filter="1x2">
+1X2
+</button>
+
+<button class="prediction-filter ${filter==='goals'?'active':''}" data-pred-filter="goals">
+Goals
+</button>
+
+<button class="prediction-filter ${filter==='btts'?'active':''}" data-pred-filter="btts">
+BTTS
+</button>
+
+<button class="prediction-filter ${filter==='correct'?'active':''}" data-pred-filter="correct">
+Correct Score
+</button>
+
+</div>
+
+${markets}
+
+<div class="prediction-analysis">
+${esc(p.analysis||'Predictions are generated using historical match information and statistical estimates.')}
+</div>
+
+<div class="prediction-disclaimer">
+These predictions are statistical estimates, not guaranteed outcomes.
+Confidence scores indicate model confidence and should not be interpreted as certainty.
+</div>
+
+</div>
+
+`;
+
+}
+
+/* PREDICTION FILTER EVENTS */
+
+$('#panel').addEventListener('click',e=>{
+
+const button=e.target.closest('[data-pred-filter]');
+
+if(!button)return;
+
+S.predictionFilter=button.dataset.predFilter;
+
+renderPredictions();
+
+});
+
+/* ODDS */
+
+function oddsMarkets(payload){
+
+const d=payload?.data||payload||{};
+
+const odds=d.odds||d;
+const pre=odds.preMatch||odds.pre_match||{};
+const live=odds.inPlay||odds.in_play||{};
+
+const markets=
+pre.byMarket||
+pre.markets||
+live.byMarket||
+live.markets||
+odds.byMarket||
+odds.markets||
+{};
+
+if(Array.isArray(markets)){
+
+return markets.map((market,i)=>({
+name:market.name||market.market_name||`Market ${i+1}`,
+items:market.selections||market.outcomes||market.values||[]
+}));
+
+}
+
+return Object.entries(markets).map(([name,items])=>({
+name,
+items:Array.isArray(items)?items:[]
+}));
+
+}
+
+function renderOdds(payload){
+
+const markets=oddsMarkets(payload);
+
+if(!markets.length){
+return empty('No odds are currently available for this match.');
+}
+
+return`
+
+<h3>Match Odds</h3>
+
+<p class="muted">
+Available bookmaker odds and market selections.
+</p>
+
+${markets.map(m=>`
+
+<div class="odds-market">
+
+<h3>${esc(m.name)}</h3>
+
+${
+m.items.length
+?m.items.map(x=>`
+
+<div class="odds-row">
+
+<span>${esc(pick(x.name,x.label,x.selection,x.outcome,'Selection'))}</span>
+
+<strong class="odds-value">
+${esc(pick(x.value,x.odds,x.price,x.decimal,'—'))}
+</strong>
+
+</div>
+
+`).join('')
+:empty('No selections available for this market.')
+}
+
+</div>
+
+`).join('')}
+
+`;
+
+}
+
+/* MATCH CENTRE PANEL */
 
 async function drawPanel(){
 
@@ -2768,7 +2764,6 @@ const m=S.selected;
 if(!m)return;
 
 const tab=S.tab;
-
 const panel=$('#panel');
 
 if(tab==='overview'){
@@ -2781,6 +2776,16 @@ detail('Kickoff',formatTime(m.date))+
 detail('Venue',m.venue)+
 detail('Round',m.roundName||'—');
 
+return;
+
+}
+
+/* Predictions use their own fixture-matching endpoint. */
+
+if(tab==='predictions'){
+
+S.prediction=null;
+loadSelectedPrediction(m);
 return;
 
 }
@@ -2799,8 +2804,8 @@ tab==='lineups'?renderLineups(m,p):
 tab==='stats'?renderStats(m,p):
 tab==='events'?renderEvents(p):
 tab==='insights'?renderInsights(p,m):
-tab==='predictions'?renderPredictions(p,m):
-renderOdds(p);
+tab==='odds'?renderOdds(p):
+empty('Information unavailable.');
 
 }catch(e){
 
@@ -2820,17 +2825,11 @@ const d=new Date(value);
 
 if(Number.isNaN(d.getTime()))return'Date unavailable';
 
-const seconds=Math.max(
-0,
-Math.floor((Date.now()-d.getTime())/1000)
-);
+const seconds=Math.max(0,Math.floor((Date.now()-d.getTime())/1000));
 
 if(seconds<60)return'Just now';
-
 if(seconds<3600)return Math.floor(seconds/60)+'m ago';
-
 if(seconds<86400)return Math.floor(seconds/3600)+'h ago';
-
 if(seconds<604800)return Math.floor(seconds/86400)+'d ago';
 
 return d.toLocaleDateString(undefined,{
@@ -2841,36 +2840,15 @@ year:'numeric'
 
 }
 
-function safeURL(value){
-
-try{
-
-const u=new URL(value);
-
-if(u.protocol==='https:'||u.protocol==='http:'){
-return u.href;
-}
-
-}catch{}
-
-return'';
-
-}
-
 function newsImage(url,title,featured=false){
 
 const image=safeURL(url);
 
-if(!image){
-
-return'<div class="news-placeholder">⚽</div>';
-
-}
+if(!image)return'<div class="news-placeholder">⚽</div>';
 
 return`
 
-<img
-class="${featured?'news-featured-image':'news-horizontal-image'}"
+<img class="${featured?'news-featured-image':'news-horizontal-image'}"
 src="${esc(image)}"
 alt="${esc(title)}"
 loading="lazy"
@@ -2890,13 +2868,9 @@ function newsMeta(a){
 return`
 
 <div class="news-meta">
-
 <span>${esc(a.source||'Football News')}</span>
-
 <span>|</span>
-
-<span>${esc(newsTime(a.publishedAt))}</span>
-
+<span>${esc(newsTime(a.publishedAt||a.published_at||a.date))}</span>
 </div>
 
 `;
@@ -2905,21 +2879,19 @@ return`
 
 function newsArticle(a,featured=false){
 
-const url=safeURL(a.url);
+const url=safeURL(a.url||a.link);
 
 return`
 
-<a
-class="${featured?'news-featured':'news-horizontal'}"
-${url?`href="${esc(url)}" target="_blank" rel="noopener noreferrer"`:'href="#"'}
->
+<a class="${featured?'news-featured':'news-horizontal'}"
+${url?`href="${esc(url)}" target="_blank" rel="noopener noreferrer"`:'href="#"'}>
 
-${newsImage(a.image,a.title,featured)}
+${newsImage(a.image||a.image_url||a.thumbnail,a.title,featured)}
 
 <div class="${featured?'news-featured-content':'news-horizontal-content'}">
 
 <h3 class="${featured?'news-featured-title':'news-horizontal-title'}">
-${esc(a.title)}
+${esc(a.title||'Football news')}
 </h3>
 
 ${featured&&a.description
@@ -2941,7 +2913,7 @@ function categoryMatches(a){
 if(S.newsCategory==='all')return true;
 
 const text=(
-a.title+' '+a.description+' '+(a.category||[]).join(' ')
+(a.title||'')+' '+(a.description||'')+' '+(a.category||[])
 ).toLowerCase();
 
 const terms={
@@ -2973,9 +2945,7 @@ $('#newsList').innerHTML=`
 ${newsArticle(articles[0],true)}
 
 <div class="news-list">
-
 ${articles.slice(1).map(a=>newsArticle(a)).join('')}
-
 </div>
 
 `;
@@ -2987,16 +2957,11 @@ function updateLoadMore(){
 const button=$('#loadMore');
 
 button.hidden=!S.newsHasMore;
-
 button.disabled=S.newsLoading;
 
-button.textContent=S.newsLoading
-?'Loading...'
-:'Load More News';
+button.textContent=S.newsLoading?'Loading...':'Load More News';
 
 }
-
-/* LOAD NEWS PAGES */
 
 async function loadNews(reset=false){
 
@@ -3008,28 +2973,21 @@ S.news=[];
 S.newsPage=0;
 S.newsHasMore=false;
 
-$('#newsList').innerHTML=
-'<div class="loading">Loading football news...</div>';
+$('#newsList').innerHTML='<div class="loading">Loading football news...</div>';
 
 }
 
 S.newsLoading=true;
-
 updateLoadMore();
 
 try{
 
 const nextPage=S.newsPage+1;
 
-const payload=await fetchJSON(
-`${API.news}?page=${nextPage}`
-);
-
+const payload=await fetchJSON(`${API.news}?page=${nextPage}`);
 const articles=rows(payload);
 
-const existing=new Set(
-S.news.map(a=>a.id||a.url||a.title)
-);
+const existing=new Set(S.news.map(a=>a.id||a.url||a.title));
 
 const fresh=articles.filter(a=>{
 
@@ -3038,16 +2996,13 @@ const key=a.id||a.url||a.title;
 if(!key||existing.has(key))return false;
 
 existing.add(key);
-
 return true;
 
 });
 
 S.news.push(...fresh);
-
 S.newsPage=nextPage;
-
-S.newsHasMore=payload.hasMore===true;
+S.newsHasMore=payload.hasMore===true||payload.has_more===true;
 
 renderNews();
 
@@ -3061,8 +3016,7 @@ $('#newsList').innerHTML=`
 <div class="error">
 Could not load football news.<br>
 ${esc(e.message)}
-</div>
-`;
+</div>`;
 
 }else{
 
@@ -3076,14 +3030,13 @@ $('#newsList').insertAdjacentHTML(
 }finally{
 
 S.newsLoading=false;
-
 updateLoadMore();
 
 }
 
 }
 
-/* NEWS CATEGORIES */
+/* NEWS CATEGORY CONTROLS */
 
 $('#newsCategories').addEventListener('click',e=>{
 
@@ -3093,9 +3046,9 @@ if(!b)return;
 
 S.newsCategory=b.dataset.category;
 
-document.querySelectorAll('[data-category]').forEach(x=>
-x.classList.toggle('active',x===b)
-);
+document.querySelectorAll('#newsCategories [data-category]').forEach(x=>{
+x.classList.toggle('active',x===b);
+});
 
 renderNews();
 
@@ -3105,23 +3058,15 @@ renderNews();
 
 function formatFee(x){
 
-const rawFee = pick(
-  x.fee,
-  x.amount,
-  x.transfer_fee,
-  x.reported_fee,
-  null
+const raw=pick(
+x.fee,
+x.amount,
+x.transfer_fee,
+x.reported_fee,
+null
 );
 
-const feeNumber = Number(
-  String(rawFee ?? '').replace(/[€,£$, ]/g, '').replace(/,/g, '')
-);
-
-const fee = rawFee !== null && rawFee !== '' && Number.isFinite(feeNumber)
-  ? '€' + new Intl.NumberFormat('en-GB', {
-      maximumFractionDigits: 0
-    }).format(feeNumber) + ' EUR'
-  : 'Not reported';
+if(raw===null||raw==='')return'Not reported';
 
 const currency=pick(
 x.currency?.code,
@@ -3130,57 +3075,23 @@ x.fee_currency,
 x.amount_currency
 );
 
-if(typeof fee==='string'){
+const amount=Number(String(raw).replace(/[^\d.-]/g,''));
 
-if(!fee.trim())return'Not reported';
+if(!Number.isFinite(amount))return String(raw);
 
-return currency&&!fee.includes(String(currency))
-?`${currency} ${fee}`
-:fee;
-
-}
-
-if(typeof fee==='number'){
-
-const value=new Intl.NumberFormat('en-US',{
+const formatted=new Intl.NumberFormat('en-GB',{
 maximumFractionDigits:2
-}).format(fee);
+}).format(amount);
 
-return currency?`${currency} ${value}`:value;
-
-}
-
-return String(fee);
+return currency?`${currency} ${formatted}`:formatted;
 
 }
 
-async function loadTransfers(){
-
-const el=$('#transferList');
-
-el.innerHTML='<div class="loading">Loading transfer rumours...</div>';
-
-try{
-
-const payload=await fetchJSON(API.transfers);
-
-const articles=rows(payload);
-
-if(!articles.length){
-
-el.innerHTML=empty('No transfer rumours available right now.');
-
-return;
-
-}
-
-el.innerHTML=articles.map(x=>{
+function renderTransferCard(x){
 
 const player=x.player||x.player_data||x.playerData||{};
-
-const from=x.fromteam||x.fromTeam||x.from_team||x.from_participant||{};
-
-const to=x.toteam||x.toTeam||x.to_team||x.to_participant||{};
+const from=x.fromteam||x.fromTeam||x.from_team||{};
+const to=x.toteam||x.toTeam||x.to_team||{};
 
 const name=pick(
 player.display_name,
@@ -3197,32 +3108,26 @@ player.image_path,
 player.image,
 player.photo,
 player.photo_url,
-player.image_url,
 x.player_image,
-x.playerImage,
-x.image_path,
-x.image_url
+x.image_path
 );
 
-const fromName=pick(from.name,from.team_name,x.from_team_name,x.from,'Not reported');
+const fromName=pick(from.name,from.team_name,x.from_team_name,'Not reported');
+const toName=pick(to.name,to.team_name,x.to_team_name,'Not reported');
 
-const toName=pick(to.name,to.team_name,x.to_team_name,x.to,'Not reported');
-
-const probability=String(
-pick(x.probability,x.rumour_probability,x.rumor_probability,x.status,'Not specified')
-).toUpperCase();
-
-const date=pick(
-x.date,
-x.transfer_date,
-x.created_at,
-x.updated_at
+const probability=pick(
+x.probability,
+x.rumour_probability,
+x.rumor_probability,
+x.status,
+'Not specified'
 );
+
+const date=pick(x.date,x.transfer_date,x.created_at,x.updated_at);
 
 const source=pick(
 x.source_name,
 x.source?.name,
-x.source,
 x.publisher,
 'Source not reported'
 );
@@ -3238,8 +3143,7 @@ team.image_path,
 team.logo,
 team.logo_path,
 team.image,
-team.crest,
-team.logo_url
+team.crest
 );
 
 return`
@@ -3252,11 +3156,8 @@ ${image
 }
 
 <div>
-
 <span class="transfer-club-label">${label}</span>
-
 <div class="transfer-club-name">${esc(name)}</div>
-
 </div>
 
 </div>
@@ -3270,13 +3171,8 @@ return`
 <article class="transfer-card">
 
 <div class="transfer-top">
-
-<span class="transfer-tag">TRANSFER</span>
-
-<span class="transfer-date">
-${esc(date?newsTime(date):'Date not reported')}
-</span>
-
+<span class="transfer-status">TRANSFER UPDATE</span>
+<span class="transfer-date">${esc(date?newsTime(date):'Date not reported')}</span>
 </div>
 
 <div class="transfer-player">
@@ -3287,43 +3183,34 @@ ${photo
 }
 
 <div class="transfer-player-info">
-
 <h3>${esc(name)}</h3>
-
-<p class="muted">
-Rumour probability:
-<span class="transfer-probability">${esc(probability)}</span>
-</p>
-
+<p class="muted">Probability: <span>${esc(probability)}</span></p>
 </div>
 
 </div>
 
 <div class="transfer-route">
 
-${club(from,fromName,'From')}
+${club(from,fromName,'FROM')}
 
 <div class="transfer-arrow">➜</div>
 
-${club(to,toName,'To')}
+${club(to,toName,'TO')}
 
 </div>
 
 <div class="transfer-bottom">
 
 <div class="transfer-fee">
-<span>Reported fee (EUR)</span>
+<span>Reported fee</span>
 <strong>${esc(formatFee(x))}</strong>
 </div>
 
 <div class="transfer-source">
-
 <span>Source: ${esc(source)}</span>
-
 ${sourceURL
 ?`<a href="${esc(sourceURL)}" target="_blank" rel="noopener noreferrer">Source reference ↗</a>`
 :''}
-
 </div>
 
 </div>
@@ -3332,15 +3219,40 @@ ${sourceURL
 
 `;
 
-}).join('');
+}
+
+async function loadTransfers(){
+
+const el=$('#transferList');
+
+el.innerHTML='<div class="loading">Loading transfer updates...</div>';
+
+try{
+
+const payload=await fetchJSON(API.transfers);
+
+const articles=Array.isArray(payload.rumours)
+?payload.rumours
+:rows(payload);
+
+if(!articles.length){
+
+el.innerHTML=empty('No transfer updates are currently available.');
+return;
+
+}
+
+el.innerHTML=articles.map(renderTransferCard).join('');
 
 }catch(e){
 
+console.error('Transfers error:',e);
+
 el.innerHTML=`
 <div class="error">
-Could not load transfers: ${esc(e.message)}
-</div>
-`;
+Could not load transfers:<br>
+${esc(e.message)}
+</div>`;
 
 }
 
@@ -3350,91 +3262,71 @@ Could not load transfers: ${esc(e.message)}
 
 function renderLineupFixtures(){
 
-  const el = $('#lineupList');
+const el=$('#lineupList');
 
-  if(!S.matches.length){
+if(!S.matches.length){
 
-    el.innerHTML = `
-      <div class="empty">
-        No fixtures loaded for this date.
-        <br>
-        Refresh the homepage fixtures and try again.
-      </div>
-    `;
+el.innerHTML=empty('No fixtures loaded for this date. Refresh the homepage fixtures and try again.');
+return;
 
-    return;
-  }
+}
 
-  const groups = new Map();
+const groups=new Map();
 
-  S.matches.forEach(m=>{
+S.matches.forEach(m=>{
 
-    const key = m.competition || 'Football';
+const key=m.competition||'Football';
 
-    if(!groups.has(key)){
-      groups.set(key,[]);
-    }
+if(!groups.has(key))groups.set(key,[]);
 
-    groups.get(key).push(m);
+groups.get(key).push(m);
 
-  });
+});
 
-  el.innerHTML = [...groups.entries()].map(
-    ([competition,matches])=>`
+el.innerHTML=[...groups.entries()].map(([competition,matches])=>`
 
-      <section class="competition-group">
+<section class="competition-group">
 
-        ${competitionHeader(matches[0],'Expected lineups')}
+${competitionHeader(matches[0],'Expected lineups')}
 
-        <div class="competition-matches">
+<div class="competition-matches">
 
-          ${matches.map(m=>`
+${matches.map(m=>`
 
-            <article class="lineup-fixture">
+<article class="lineup-fixture">
 
-              ${matchHTML(m)}
+${matchHTML(m)}
 
-              <div class="lineup-action">
+<div class="lineup-action">
 
-                <span>
-                  ${esc(matchClock(m))}
-                </span>
+<span>${esc(matchClock(m))}</span>
 
-                <button
-                  data-open-lineup="${esc(m.id)}"
-                >
-                  View Lineups →
-                </button>
+<button data-open-lineup="${esc(m.id)}">
+View Lineups →
+</button>
 
-              </div>
+</div>
 
-            </article>
+</article>
 
-          `).join('')}
+`).join('')}
 
-        </div>
+</div>
+</section>
 
-      </section>
+`).join('');
 
-    `
-  ).join('');
+el.querySelectorAll('[data-open-lineup]').forEach(button=>{
 
-  el.querySelectorAll('[data-open-lineup]')
-    .forEach(button=>{
+button.onclick=()=>{
 
-      button.onclick=()=>{
+const match=S.matches.find(m=>m.id===button.dataset.openLineup);
 
-        const match = S.matches.find(
-          m=>m.id===button.dataset.openLineup
-        );
+if(match)openCentre(match,'lineups');
 
-        if(match){
-          openCentre(match,'lineups');
-        }
+};
 
-      };
-
-    });
+});
 
 }
 
@@ -3444,32 +3336,24 @@ function setPage(page){
 
 S.page=page;
 
-document.querySelectorAll('[data-page]').forEach(b=>
-b.classList.toggle('active',b.dataset.page===page)
-);
+document.querySelectorAll('[data-page]').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===page);
+});
 
 for(const p of ['home','news','lineups','transfers']){
-
 $('#'+p+'Page').hidden=p!==page;
-
 }
 
 if(page==='news'&&!S.news.length){
-
 loadNews(true);
-
 }
 
 if(page==='lineups'){
-
 renderLineupFixtures();
-
 }
 
 if(page==='transfers'){
-
 loadTransfers();
-
 }
 
 }
@@ -3477,9 +3361,7 @@ loadTransfers();
 /* EVENT LISTENERS */
 
 document.querySelectorAll('[data-page]').forEach(b=>{
-
 b.onclick=()=>setPage(b.dataset.page);
-
 });
 
 document.querySelectorAll('[data-status]').forEach(b=>{
@@ -3488,9 +3370,9 @@ b.onclick=()=>{
 
 S.status=b.dataset.status;
 
-document.querySelectorAll('[data-status]').forEach(x=>
-x.classList.toggle('active',x===b)
-);
+document.querySelectorAll('[data-status]').forEach(x=>{
+x.classList.toggle('active',x===b);
+});
 
 renderMatches();
 
@@ -3502,66 +3384,44 @@ $('#leagues').onclick=e=>{
 
 const b=e.target.closest('[data-league]');
 
-if(b){
+if(!b)return;
 
 S.league=b.dataset.league;
-
 renderMatches();
-
-}
 
 };
 
 $('#search').oninput=e=>{
-
 S.search=e.target.value;
-
 renderMatches();
-
 };
 
 $('#refresh').onclick=loadMatches;
-
 $('#loadMore').onclick=()=>loadNews(false);
-
 $('#transferRefresh').onclick=loadTransfers;
-
 $('#lineupRefresh').onclick=loadMatches;
-
-$('#newsRefresh')?.addEventListener('click',()=>loadNews(true));
 
 $('#close').onclick=closeCentre;
 
 $('#backdrop').onclick=e=>{
-
-if(e.target===$('#backdrop')){
-closeCentre();
-}
-
+if(e.target===$('#backdrop'))closeCentre();
 };
 
 document.addEventListener('keydown',e=>{
-
 if(e.key==='Escape')closeCentre();
-
 });
 
 /* INITIALIZE */
 
 drawDates();
-
 loadMatches();
 
 /* LIVE SCORE REFRESH */
 
 setInterval(()=>{
 
-if(
-dateKey(S.date)===dateKey(new Date())
-){
-
+if(dateKey(S.date)===dateKey(new Date())){
 loadMatches();
-
 }
 
 },15000);
