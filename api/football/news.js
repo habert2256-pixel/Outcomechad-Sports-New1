@@ -1,5 +1,5 @@
 // OutcomeChad Sports
-// Football News API
+// Enhanced Football News API
 // Provider: TheNewsAPI
 // Endpoint: /api/football/news?page=1
 //
@@ -11,9 +11,31 @@ const STALE_SECONDS = 300;
 
 const DEFAULT_LIMIT = 30;
 const MAX_PAGE = 100;
+const REQUEST_TIMEOUT = 15000;
 
-const SEARCH_TERMS =
-  'soccer | "association football" | "Premier League" | "Champions League" | "La Liga" | "Serie A" | Bundesliga | "World Cup" | UEFA | FIFA | football';
+// Football-focused search.
+// Excludes unrelated American football coverage by avoiding
+// generic sports searches.
+const SEARCH_TERMS = [
+  'soccer',
+  '"association football"',
+  '"Premier League"',
+  '"Champions League"',
+  '"Europa League"',
+  '"Conference League"',
+  '"La Liga"',
+  '"Serie A"',
+  'Bundesliga',
+  '"Ligue 1"',
+  '"World Cup"',
+  'UEFA',
+  'FIFA',
+  '"football transfer"',
+  '"football manager"'
+].join(' OR ');
+
+
+// DATE HELPER
 
 function getDateDaysAgo(days) {
   const date = new Date();
@@ -23,18 +45,47 @@ function getDateDaysAgo(days) {
   return date.toISOString().slice(0, 10);
 }
 
+
+// SAFE URL VALIDATION
+
+function validUrl(value) {
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol === "https:" ||
+      url.protocol === "http:"
+    ) {
+      return url.toString();
+    }
+
+    return null;
+
+  } catch {
+    return null;
+  }
+}
+
+
+// ARTICLE NORMALIZATION
+
 function normalizeArticle(article) {
+
+  const title =
+    article.title ||
+    article.name ||
+    "Football News";
 
   return {
 
     id:
       article.uuid ||
       article.url ||
-      null,
+      title,
 
-    title:
-      article.title ||
-      "Football News",
+    title,
 
     description:
       article.description ||
@@ -42,20 +93,20 @@ function normalizeArticle(article) {
       "",
 
     image:
-      article.image_url ||
-      null,
+      validUrl(article.image_url),
 
     source:
-      article.source ||
-      "Football News",
+      typeof article.source === "string"
+        ? article.source
+        : article.source?.name || "Football News",
 
     publishedAt:
       article.published_at ||
+      article.published_on ||
       null,
 
     url:
-      article.url ||
-      null,
+      validUrl(article.url),
 
     category:
       Array.isArray(article.categories)
@@ -67,7 +118,11 @@ function normalizeArticle(article) {
       "en"
 
   };
+
 }
+
+
+// REMOVE DUPLICATES
 
 function uniqueArticles(articles) {
 
@@ -75,10 +130,11 @@ function uniqueArticles(articles) {
 
   return articles.filter(article => {
 
-    const key =
+    const key = String(
       article.id ||
       article.url ||
-      article.title;
+      article.title
+    ).toLowerCase();
 
     if (!key || seen.has(key)) {
       return false;
@@ -91,6 +147,9 @@ function uniqueArticles(articles) {
   });
 
 }
+
+
+// MAIN API HANDLER
 
 export default async function handler(req, res) {
 
@@ -114,9 +173,15 @@ export default async function handler(req, res) {
     "Content-Type"
   );
 
+
+  // CORS PREFLIGHT
+
   if (req.method === "OPTIONS") {
     return res.status(200).end();
   }
+
+
+  // METHOD VALIDATION
 
   if (req.method !== "GET") {
 
@@ -134,6 +199,9 @@ export default async function handler(req, res) {
     });
 
   }
+
+
+  // API TOKEN
 
   const token =
     process.env.THENEWSAPI_TOKEN;
@@ -153,6 +221,9 @@ export default async function handler(req, res) {
 
   }
 
+
+  // PAGE VALIDATION
+
   const requestedPage = parseInt(
     req.query?.page || "1",
     10
@@ -168,66 +239,91 @@ export default async function handler(req, res) {
     )
   );
 
+
+  // REQUEST TIMEOUT
+
   const controller = new AbortController();
 
   const timeout = setTimeout(
     () => controller.abort(),
-    15000
+    REQUEST_TIMEOUT
   );
 
+
   try {
+
+    // THE NEWS API URL
 
     const url = new URL(
       "https://api.thenewsapi.com/v1/news/top"
     );
 
-    // Authentication
+
+    // AUTHENTICATION
+
     url.searchParams.set(
       "api_token",
       token
     );
 
-    // Football-related news search
+
+    // FOOTBALL SEARCH
+
     url.searchParams.set(
       "search",
       SEARCH_TERMS
     );
 
-    // All football news
+
+    // SPORTS CATEGORY
+
     url.searchParams.set(
       "categories",
       "sports"
     );
 
-    // English articles
+
+    // ENGLISH ARTICLES
+
     url.searchParams.set(
       "language",
       "en"
     );
 
-    // Articles per page
+
+    // ARTICLES PER PAGE
+
     url.searchParams.set(
       "limit",
       String(DEFAULT_LIMIT)
     );
 
-    // Pagination
+
+    // PAGINATION
+
     url.searchParams.set(
       "page",
       String(page)
     );
 
-    // Newest articles first
+
+    // NEWEST ARTICLES FIRST
+
     url.searchParams.set(
       "sort",
       "published_on"
     );
 
-    // Articles from the last 14 days
+
+    // RECENT FOOTBALL NEWS
+
     url.searchParams.set(
       "published_after",
       getDateDaysAgo(14)
     );
+
+
+    // FETCH ARTICLES
 
     const response = await fetch(
       url.toString(),
@@ -244,18 +340,28 @@ export default async function handler(req, res) {
       }
     );
 
+
     const payload = await response
       .json()
       .catch(() => null);
+
+
+    // PROVIDER ERROR
 
     if (!response.ok) {
 
       console.error(
         "TheNewsAPI error:",
+        response.status,
         payload
       );
 
-      return res.status(response.status).json({
+      return res.status(
+        response.status >= 400 &&
+        response.status < 500
+          ? response.status
+          : 502
+      ).json({
 
         success: false,
 
@@ -270,13 +376,23 @@ export default async function handler(req, res) {
 
     }
 
+
+    // EXTRACT ARTICLES
+
     const articles = Array.isArray(
       payload?.data
     )
       ? payload.data
       : [];
 
-    const meta = payload?.meta || {};
+
+    // PROVIDER METADATA
+
+    const meta =
+      payload?.meta || {};
+
+
+    // NORMALIZE AND FILTER
 
     const normalized = uniqueArticles(
 
@@ -288,6 +404,9 @@ export default async function handler(req, res) {
         )
 
     );
+
+
+    // PAGINATION METADATA
 
     const returned = Number(
       meta.returned ?? articles.length
@@ -301,10 +420,15 @@ export default async function handler(req, res) {
       meta.found ?? 0
     );
 
-    // Correct pagination check
-    const hasMore =
-      returned >= providerLimit &&
-      page * providerLimit < totalFound;
+
+    // DETERMINE WHETHER MORE ARTICLES EXIST
+
+    const hasMore = totalFound > 0
+      ? page * providerLimit < totalFound
+      : returned >= providerLimit;
+
+
+    // SUCCESS RESPONSE
 
     return res.status(200).json({
 
@@ -332,6 +456,7 @@ export default async function handler(req, res) {
 
     });
 
+
   } catch (error) {
 
     console.error(
@@ -339,25 +464,38 @@ export default async function handler(req, res) {
       error.message
     );
 
-    return res.status(
 
-      error.name === "AbortError"
-        ? 504
-        : 502
+    // TIMEOUT ERROR
 
-    ).json({
+    if (error.name === "AbortError") {
+
+      return res.status(504).json({
+
+        success: false,
+
+        provider: "TheNewsAPI",
+
+        message:
+          "Football news request timed out."
+
+      });
+
+    }
+
+
+    // CONNECTION ERROR
+
+    return res.status(502).json({
 
       success: false,
 
       provider: "TheNewsAPI",
 
       message:
-
-        error.name === "AbortError"
-          ? "Football news request timed out."
-          : "Could not connect to the news provider."
+        "Could not connect to the news provider."
 
     });
+
 
   } finally {
 
