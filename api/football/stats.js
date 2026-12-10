@@ -1,25 +1,29 @@
 // OutcomeChad Sports
-// SportMonks Football API v3 — Match Statistics
+// SportMonks Football API v3 — Enhanced Match Statistics
 // Route: /api/football/stats?matchId=123
 //
 // Required Vercel Environment Variable:
 // SPORTMONKS_API_TOKEN
-//
-// SportMonks endpoint:
-// /v3/football/fixtures/{fixture_id}
-// Include: statistics.type
 
-const BASE_URL =
-  "https://api.sportmonks.com/v3/football";
+const BASE_URL = "https://api.sportmonks.com/v3/football";
 
 const CACHE_SECONDS = 30;
-const STALE_SECONDS = 30;
+const STALE_SECONDS = 60;
+const TIMEOUT_MS = 15000;
 
-function normalizeStatistics(statistics) {
+function normalizeStatistics(statistics, participants = []) {
 
   if (!Array.isArray(statistics)) {
     return [];
   }
+
+  const home = participants.find(
+    p => p.meta?.location === "home"
+  );
+
+  const away = participants.find(
+    p => p.meta?.location === "away"
+  );
 
   return statistics.map(item => {
 
@@ -27,6 +31,32 @@ function normalizeStatistics(statistics) {
       item.data?.value ??
       item.value ??
       null;
+
+    const participantId =
+      item.participant_id ?? null;
+
+    let location = String(
+      item.location || ""
+    ).toLowerCase();
+
+    if (!location && participantId != null) {
+
+      if (String(participantId) === String(home?.id)) {
+        location = "home";
+      }
+
+      if (String(participantId) === String(away?.id)) {
+        location = "away";
+      }
+
+    }
+
+    const type = item.type || {};
+
+    const typeName =
+      type.name ||
+      item.name ||
+      `Statistic ${item.type_id ?? ""}`;
 
     return {
 
@@ -36,41 +66,67 @@ function normalizeStatistics(statistics) {
 
       type_id:
         item.type_id ??
-        item.type?.id ??
+        type.id ??
         null,
 
-      participant_id:
-        item.participant_id ?? null,
+      participant_id: participantId,
 
-      location: String(
-        item.location || ""
-      ).toLowerCase(),
+      location,
+
+      side: location,
 
       type: {
-        id: item.type?.id ?? item.type_id ?? null,
 
-        name:
-          item.type?.name ||
-          item.name ||
-          `Statistic ${item.type_id ?? ""}`,
+        id:
+          type.id ??
+          item.type_id ??
+          null,
 
-        code: item.type?.code ?? null,
+        name: typeName,
+
+        code: type.code ?? null,
 
         developer_name:
-          item.type?.developer_name ?? null
+          type.developer_name ?? null
+
       },
 
-      // This is the structure expected by index.html.
+      name: typeName,
+
       data: {
         value
       },
 
-      // Retain the original API record for debugging.
+      value,
+
       raw: item
 
     };
 
   });
+
+}
+
+function getParticipants(participants) {
+
+  if (!Array.isArray(participants)) {
+    return {
+      home: null,
+      away: null
+    };
+  }
+
+  return {
+
+    home: participants.find(
+      p => p.meta?.location === "home"
+    ) || null,
+
+    away: participants.find(
+      p => p.meta?.location === "away"
+    ) || null
+
+  };
 
 }
 
@@ -86,8 +142,11 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET");
 
     return res.status(405).json({
+
       success: false,
+
       message: "Method not allowed."
+
     });
 
   }
@@ -98,10 +157,14 @@ export default async function handler(req, res) {
   if (!apiToken) {
 
     return res.status(500).json({
+
       success: false,
+
       provider: "SportMonks",
+
       message:
         "SPORTMONKS_API_TOKEN is missing in Vercel."
+
     });
 
   }
@@ -113,9 +176,12 @@ export default async function handler(req, res) {
   if (!/^\d+$/.test(matchId)) {
 
     return res.status(400).json({
+
       success: false,
+
       message:
         "A valid SportMonks matchId is required."
+
     });
 
   }
@@ -124,7 +190,7 @@ export default async function handler(req, res) {
 
   const timeout = setTimeout(() => {
     controller.abort();
-  }, 15000);
+  }, TIMEOUT_MS);
 
   try {
 
@@ -132,10 +198,7 @@ export default async function handler(req, res) {
       `${BASE_URL}/fixtures/${encodeURIComponent(matchId)}`
     );
 
-    url.searchParams.set(
-      "api_token",
-      apiToken
-    );
+    url.searchParams.set("api_token", apiToken);
 
     url.searchParams.set(
       "include",
@@ -177,10 +240,15 @@ export default async function handler(req, res) {
     ) {
 
       return res.status(404).json({
+
         success: false,
+
         provider: "SportMonks",
+
         matchId,
+
         message: "Match was not found."
+
       });
 
     }
@@ -191,24 +259,21 @@ export default async function handler(req, res) {
       ? fixture.statistics
       : [];
 
-    // Keep individual records so index.html can
-    // identify home/away using each record's location.
+    const participants = getParticipants(
+      fixture.participants
+    );
+
     const statistics = normalizeStatistics(
-      rawStatistics
+      rawStatistics,
+      fixture.participants
     );
 
-    const home = (
-      fixture.participants || []
-    ).find(
-      participant =>
-        participant.meta?.location === "home"
+    const homeStatistics = statistics.filter(
+      item => item.location === "home"
     );
 
-    const away = (
-      fixture.participants || []
-    ).find(
-      participant =>
-        participant.meta?.location === "away"
+    const awayStatistics = statistics.filter(
+      item => item.location === "away"
     );
 
     return res.status(200).json({
@@ -241,12 +306,13 @@ export default async function handler(req, res) {
 
         },
 
-        participants: {
-          home: home || null,
-          away: away || null
-        },
+        participants,
 
-        statistics
+        statistics,
+
+        homeStatistics,
+
+        awayStatistics
 
       },
 
@@ -263,22 +329,26 @@ export default async function handler(req, res) {
   } catch (error) {
 
     console.error(
-      "SportMonks statistics error:",
+      "OutcomeChad statistics error:",
       error.message
     );
 
+    const isTimeout =
+      error.name === "AbortError";
+
     return res.status(
-      error.name === "AbortError" ? 504 : 502
+      isTimeout ? 504 : 502
     ).json({
 
       success: false,
 
       provider: "SportMonks",
 
-      message:
-        error.name === "AbortError"
-          ? "Statistics request timed out."
-          : "Unable to retrieve match statistics.",
+      matchId,
+
+      message: isTimeout
+        ? "Statistics request timed out."
+        : "Unable to retrieve match statistics.",
 
       error: error.message
 
