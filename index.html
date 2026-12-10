@@ -2177,168 +2177,31 @@ ${esc(pick(x.player_name,x.player?.display_name,x.player?.name,x.name,'Player'))
 
 function renderStats(m,p){
 
-const data=p?.data||p||{};
+const a=rows(p?.data?.statistics||p?.statistics||p);
 
-const statistics=rows(
-data.statistics||
-p?.statistics||
-[]
-);
-
-if(!statistics.length){
-return empty(‘Statistics are not available for this match yet.’);
-}
-
-const grouped={};
-
-statistics.forEach(x=>{
-
-const name=
-x.type?.name||
-x.name||
-‘Other statistics’;
-
-const key=String(name).toLowerCase();
-
-if(!grouped[key]){
-grouped[key]={
-name,
-home:null,
-away:null,
-other:[]
-};
-}
-
-const value=
-x.data?.value??
-x.value??
-x.home_value??
-x.away_value??
-null;
-
-const location=String(
-x.location||
-x.side||
-‘’
-).toLowerCase();
-
-if(location===‘home’){
-grouped[key].home=value;
-}
-else if(location===‘away’){
-grouped[key].away=value;
-}
-else{
-grouped[key].other.push(value);
-}
-
-});
-
-const entries=Object.values(grouped);
-
-if(!entries.length){
-return empty(‘No statistics have been recorded yet.’);
-}
-
-function displayValue(value){
-
-if(value===null||value===undefined||value===’’){
-return ‘—’;
-}
-
-return String(value);
-
-}
-
-function numericValue(value){
-
-if(value===null||value===undefined){
-return null;
-}
-
-const number=parseFloat(
-String(value).replace(’%’,’’)
-);
-
-return Number.isFinite(number)?number:null;
-
-}
-
-function percentage(value){
-
-const n=numericValue(value);
-
-if(n===null)return 0;
-
-return Math.max(0,Math.min(100,n));
-
-}
+if(!a.length)return empty('Statistics unavailable.');
 
 return`
 
-<div class="stats-container">
-<div class="stats-heading">
-<div>
-<strong>${esc(m.home)}</strong>
-</div>
-<div class="muted">MATCH STATISTICS</div>
-<div>
-<strong>${esc(m.away)}</strong>
-</div>
-</div>
-<div class="stats-list">
+<table class="table">
 
-${entries.map(x=>{
+<tr>
+<th>${esc(m.home)}</th>
+<th>Statistic</th>
+<th>${esc(m.away)}</th>
+</tr>
 
-const home=x.home;
-const away=x.away;
+${a.map(x=>`
 
-const hn=numericValue(home);
-const an=numericValue(away);
+<tr>
+<td>${esc(pick(x.home,x.home_value,'—'))}</td>
+<td>${esc(pick(x.type?.name,x.name,'Statistic'))}</td>
+<td>${esc(pick(x.away,x.away_value,'—'))}</td>
+</tr>
 
-const total=
-hn!==null&&an!==null
-?hn+an
-:0;
+`).join('')}
 
-const homePercent=
-total>0?(hn/total)*100:50;
-
-const awayPercent=
-total>0?(an/total)*100:50;
-
-return`
-
-<div class="stat-item">
-<div class="stat-values">
-
-${esc(displayValue(home))}
-
-${esc(x.name)}
-
-${esc(displayValue(away))}
-
-</div>
-<div class="stat-bars">
-<div class="stat-bar-track">
-<div class="stat-bar-home"
-style="width:${homePercent}%">
-</div>
-</div>
-<div class="stat-bar-track">
-<div class="stat-bar-away"
-style="width:${awayPercent}%">
-</div>
-</div>
-</div>
-</div>
-
-`;
-
-}).join(’’)}
-
-</div>
-</div>
+</table>
 
 `;
 
